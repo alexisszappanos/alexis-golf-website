@@ -23,8 +23,8 @@ export const site = {
 
   // Für Impressum und Datenschutz: ladungsfähige Anschrift des Inhabers (nicht der Golfclub, falls Alexis dort nicht erreichbar ist)
   legalAddress: {
-    street: 'TODO: Straße und Hausnummer',
-    city: 'TODO: PLZ und Ort',
+    street: 'Franconvillestraße 15', // laut Marvin, 07.12.2026
+    city: '68519 Viernheim',
   },
   /**
    * USt-IdNr. (Format DE123456789), nur wenn vorhanden. Bei Kleinunternehmerregelung (§ 19 UStG): 'Kleinunternehmer'.
@@ -42,19 +42,19 @@ export const site = {
     city: '68519 Viernheim',
   },
   // Indoor-Training laut Marvin (06.12.2026)
-  // TODO: Adressen der Indoor-Anlagen ergänzen
+  // Adressen der Indoor-Anlagen sollen nicht auf die Seite (laut Marvin, 07.12.2026)
   indoorLocations: [
     { name: 'The Golfloft Bensheim', city: 'Bensheim' },
     { name: 'Indoor Golf Weinheim', city: 'Weinheim' },
   ],
   areaServed: ['Mannheim', 'Heidelberg', 'Ludwigshafen', 'Viernheim', 'Weinheim', 'Bensheim'],
 
-  // Preise inkl. MwSt. (Angabe Marvin, 22.11.2026; Einzelstunde 105 € laut Marvin, 06.12.2026)
+  // Preise inkl. MwSt. (korrigiert laut Marvin, 07.12.2026: Einzelstunde 78 € für 45 Min., ab 2 Teilnehmern 105 €)
   prices: {
-    einzelstunde: '105',
-    /** 60 Min. für 2 Personen, jede weitere Person +5 € */
-    gruppeZweiPersonen: '100',
-    gruppeJedeWeitere: '5',
+    einzelstunde: '78',
+    einzelstundeDauer: '45',
+    /** Preis für die Stunde ab 2 Teilnehmern (Gesamtpreis der Gruppe) */
+    gruppe: '105',
     intensivkurs: 'Auf Anfrage',
     golfreise: 'Auf Anfrage',
   },

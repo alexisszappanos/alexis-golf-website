@@ -15,7 +15,7 @@ import fotoPlatz from '../assets/fotos/golftrainer-alexis-szappanos-auf-dem-golf
 
 const title = 'Golftrainer Mannheim – Golfunterricht | Alexis Szappanos';
 const description =
-  `Golfunterricht in Mannheim mit PGA Professional Alexis Szappanos: Einzelstunde ab ${site.prices.einzelstunde} €, Kleingruppen, Intensivkurse, Golfreisen. Probestunde anfragen.`;
+  `Golfunterricht in Mannheim mit PGA Professional Alexis Szappanos: Einzelstunde ${site.prices.einzelstunde} €, Kleingruppen, Intensivkurse, Golfreisen. Probestunde anfragen.`;
 
 // TODO: Werdegang (PGA, Nationalteam, Bundesliga, Pro-Tour) von Alexis bestätigen lassen
 const trust = [
@@ -28,14 +28,14 @@ const trust = [
 const offers = [
   {
     title: 'Einzelunterricht',
-    text: '30, 45 oder 60 Minuten mit voller Aufmerksamkeit. Videoanalyse, Kurzspiel, Platzrunde mit dem Pro, Turniervorbereitung.',
-    price: `ab ${site.prices.einzelstunde} €`,
+    text: `${site.prices.einzelstundeDauer} Minuten mit voller Aufmerksamkeit. Videoanalyse, Kurzspiel, Platzrunde mit dem Pro, Turniervorbereitung.`,
+    price: `${site.prices.einzelstunde} € / ${site.prices.einzelstundeDauer} Min.`,
     href: routes.einzelunterricht,
   },
   {
     title: 'Gruppenunterricht',
-    text: `Kleingruppen ab 2 Personen, Clinics zu Kurzspiel und Driver, After-Work-Training mit Freunden oder Kollegen. 60 Minuten zu zweit ${site.prices.gruppeZweiPersonen} €, jede weitere Person +${site.prices.gruppeJedeWeitere} €.`,
-    price: `${site.prices.gruppeZweiPersonen} € zu zweit`,
+    text: `Kleingruppen ab 2 Personen, Clinics zu Kurzspiel und Driver, After-Work-Training mit Freunden oder Kollegen. Bis zu ${site.maxGroupRatio} Teilnehmer pro Stunde.`,
+    price: `${site.prices.gruppe} € ab 2 Personen`,
     href: routes.gruppenunterricht,
   },
   {
@@ -330,7 +330,7 @@ const faqSchema = {
           Videoanalyse aus mehreren Perspektiven mit {site.analysisApp} zeigt schwarz auf weiß, woran wir arbeiten und wie sich dein Spiel verändert. Deine Videos mit allen Markierungen siehst du dir danach privat zu Hause noch einmal an.
         </p>
       </div>
-      <!-- TODO: Bildrechte klären: Wer ist zu sehen, liegt eine Einwilligung vor bzw. stammt der Screenshot von OnForm? Am besten durch eigene Aufnahme aus Alexis' Unterricht ersetzen. -->
+      <!-- Pressebild von OnForm (laut Marvin, 07.12.2026). TODO: Nutzungsbedingungen des OnForm-Pressebereichs prüfen oder durch eigenen Screenshot aus Alexis' OnForm ersetzen. -->
       <div class="relative aspect-[3/2] min-w-0 flex-[1_1_560px] overflow-hidden bg-ink-soft">
         <Picture
           src={fotoAnalyse}
@@ -341,6 +341,7 @@ const faqSchema = {
           loading="lazy"
           class="absolute inset-0 size-full object-cover"
         />
+        <span class="absolute right-0 bottom-0 bg-ink/70 px-2 py-1 text-[11px] text-ivory-dim">Bild: OnForm</span>
       </div>
     </div>
   </section>
