@@ -53,7 +53,7 @@ export const site = {
   prices: {
     einzelstunde: '78',
     einzelstundeDauer: '45',
-    /** Preis für die Stunde ab 2 Teilnehmern (Gesamtpreis der Gruppe) */
+    /** Ab 2 Teilnehmern, Gesamtpreis für die ganze Gruppe (laut Marvin, 07.12.2026) */
     gruppe: '105',
     intensivkurs: 'Auf Anfrage',
     golfreise: 'Auf Anfrage',
