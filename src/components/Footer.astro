@@ -1,0 +1,26 @@
+---
+import { routes, site, telHref } from '../data/site';
+
+const links = [
+  { href: routes.heidelberg, label: 'Golftrainer Heidelberg' },
+  { href: routes.preise, label: 'Preise' },
+  { href: routes.impressum, label: 'Impressum' },
+  { href: routes.datenschutz, label: 'Datenschutz' },
+];
+---
+
+<footer class="surface-dark bg-ink-deep text-sm text-muted-dark">
+  <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-6 px-5 py-12 desk:px-10">
+    <div class="flex flex-col gap-2">
+      <span class="font-serif text-2xl text-ivory">{site.brand}</span>
+      <!-- NAP: muss mit dem Google-Unternehmensprofil übereinstimmen (CLAUDE.md, Abschnitt 5) -->
+      <address class="flex flex-col gap-1 not-italic">
+        <span>{site.location.name}, {site.location.street}, {site.location.city}</span>
+        <a href={telHref} class="hover-fade self-start text-ivory-dim underline hover:text-champagne">{site.phone}</a>
+      </address>
+    </div>
+    <nav aria-label="Fußnavigation" class="flex flex-wrap gap-6">
+      {links.map((link) => <a href={link.href} class="hover-fade text-ivory-dim underline hover:text-champagne">{link.label}</a>)}
+    </nav>
+  </div>
+</footer>

@@ -1,0 +1,256 @@
+@import 'tailwindcss';
+/* Die erzeugte Vorschau-Datei nicht nach Klassen durchsuchen */
+@source not '../../vorschau-golftrainer-mannheim.html';
+
+/* Schriften selbst gehostet (DSGVO), font-display: swap kommt von Fontsource */
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource/manrope/400.css';
+@import '@fontsource/manrope/500.css';
+@import '@fontsource/manrope/600.css';
+@import '@fontsource/manrope/700.css';
+
+@theme {
+  /* Farben aus CLAUDE.md, Abschnitt 3b */
+  --color-ink: #121211;
+  --color-ink-deep: #0b0b0a;
+  --color-ivory: #f6f4ef;
+  --color-sand: #ece8e0;
+  --color-line: #ddd8ce;
+  --color-line-dark: #33312d;
+  --color-text: #161514;
+  --color-muted: #5c5852;
+  --color-muted-dark: #a8a39a;
+  --color-champagne: #c8a96a;
+  /* Hover-Ton der Champagner-Buttons */
+  --color-champagne-light: #d6bd86;
+  --color-brass: #7e6335;
+
+  /* Zwischentöne aus design/startseite.html */
+  --color-ink-soft: #1e1d1b;
+  --color-ink-photo: #24231f;
+  --color-line-darker: #2a2926;
+  --color-border-dark: #5a5650;
+  --color-ivory-nav: #ece9e3;
+  --color-ivory-lead: #dad6ce;
+  --color-ivory-dim: #cfcac1;
+  --color-text-soft: #3d3a35;
+  --color-line-warm: #c9c3b8;
+  --color-photo-light: #d6d0c5;
+
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Manrope', system-ui, sans-serif;
+
+  /* Die Vorlage schaltet bei 900 px um */
+  --breakpoint-desk: 56.3125rem;
+}
+
+@layer base {
+  html,
+  body {
+    /* Nichts darf seitlich überstehen; clip statt hidden, damit sticky und Anker funktionieren */
+    overflow-x: clip;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Die Vorlage nutzt die Browser-Zeilenhöhe, wo keine gesetzt ist */
+    line-height: normal;
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    /* Platz für die mobile Sticky-CTA-Leiste */
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  @media (width >= 56.3125rem) {
+    body {
+      padding-bottom: 0;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-color, var(--color-brass));
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  input,
+  select,
+  textarea {
+    caret-color: var(--color-champagne);
+    accent-color: var(--color-champagne);
+  }
+
+  summary::marker {
+    color: var(--color-brass);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    * {
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Dunkle Flächen: helle Fokusfarbe, dunkle Browser-Steuerelemente */
+  .surface-dark {
+    color-scheme: dark;
+    --focus-color: var(--color-champagne);
+  }
+
+  /* Ruhige Rückmeldung bei Zeigern, ohne Layout zu verschieben */
+  .hover-fade {
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      opacity 0.2s ease,
+      transform 0.15s ease-out;
+  }
+
+  /* Kurzes Nachgeben beim Drücken */
+  .press:active {
+    transform: scale(0.98);
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-family: var(--font-sans);
+  }
+
+  .lift {
+    transition:
+      transform 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .lift:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-brass);
+  }
+
+  .field-label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-muted-dark);
+    font-weight: 600;
+  }
+
+  .field-input {
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-ivory);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border-dark);
+    background: var(--color-ink);
+    min-height: 46px;
+    transition: border-color 0.2s ease;
+  }
+
+  .field-input:hover {
+    border-color: var(--color-muted-dark);
+  }
+
+  .field-input:focus {
+    outline: none;
+    border-color: var(--color-champagne);
+  }
+
+  /* Wie in der Vorlage: Textfelder rechnen die Mindesthöhe ohne Innenabstand */
+  input.field-input {
+    box-sizing: content-box;
+  }
+
+  /* Rechtstexte: ruhige Lesespalte */
+  .legal h2 {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    line-height: 1.1;
+    margin: 56px 0 16px;
+  }
+
+  .legal h2:first-child {
+    margin-top: 0;
+  }
+
+  .legal h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 28px 0 8px;
+  }
+
+  .legal p,
+  .legal li {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--color-text-soft);
+  }
+
+  .legal p + p {
+    margin-top: 12px;
+  }
+
+  .legal ul {
+    margin: 12px 0;
+    padding-left: 20px;
+    list-style: disc;
+  }
+
+  .legal li::marker {
+    color: var(--color-brass);
+  }
+
+  .legal a {
+    color: var(--color-brass);
+    text-decoration: underline;
+  }
+
+  .legal a:hover {
+    color: var(--color-text);
+  }
+
+  /* Offene Angaben sichtbar markieren, bis Alexis sie liefert */
+  .todo {
+    background: var(--color-sand);
+    outline: 1px dashed var(--color-brass);
+    padding: 0 4px;
+    color: var(--color-text);
+  }
+}

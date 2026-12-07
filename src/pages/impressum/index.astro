@@ -1,0 +1,70 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import Wert from '../../components/Wert.astro';
+import { mailHref, site, telHref } from '../../data/site';
+
+// Rechtsgrundlagen: § 5 DDG (Digitale-Dienste-Gesetz), § 18 Abs. 2 MStV, § 36 VSBG.
+// Die EU-Plattform zur Online-Streitbeilegung wurde am 20.07.2025 eingestellt; der Link darauf entfällt.
+// Vor Veröffentlichung rechtlich prüfen lassen.
+const kleinunternehmer = site.vatId === 'Kleinunternehmer';
+---
+
+<LegalLayout
+  title="Impressum | Alexis Szappanos Golf"
+  description="Impressum von Alexis Szappanos Golf, Golfunterricht in Mannheim und der Rhein-Neckar-Region. Angaben gemäß § 5 DDG."
+  heading="Impressum"
+  path="/impressum/"
+>
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <p>
+    {site.brand}<br />
+    Inhaber: {site.name}<br />
+    <Wert v={site.legalAddress.street} /><br />
+    <Wert v={site.legalAddress.city} /><br />
+    Deutschland
+  </p>
+
+  <h2>Kontakt</h2>
+  <p>
+    Telefon: <a href={telHref}>{site.phone}</a><br />
+    E-Mail: <a href={mailHref}>{site.email}</a>
+  </p>
+
+  {site.vatId && <h2>Umsatzsteuer</h2>}
+  {
+    !site.vatId ? null : kleinunternehmer ? (
+      <p>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).</p>
+    ) : (
+      <p>
+        Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: <Wert v={site.vatId} />
+      </p>
+    )
+  }
+
+  <h2>Berufsbezeichnung und Qualifikation</h2>
+  <p>
+    {site.jobTitle} der PGA of Germany<br />
+    Lizenzen: {site.licenses.join(', ')}
+  </p>
+
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <p>
+    {site.name}<br />
+    <Wert v={site.legalAddress.street} />, <Wert v={site.legalAddress.city} />
+  </p>
+
+  <h2>Verbraucherstreitbeilegung</h2>
+  <p>
+    Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+  </p>
+
+  <h2>Haftung für Inhalte und Links</h2>
+  <p>
+    Die Inhalte dieser Website habe ich mit Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität kann ich keine Gewähr übernehmen. Diese Website enthält Links zu Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für diese Inhalte ist der jeweilige Anbieter verantwortlich. Werden mir Rechtsverletzungen bekannt, entferne ich die betreffenden Inhalte oder Links umgehend.
+  </p>
+
+  <h2>Urheberrecht</h2>
+  <p>
+    Texte, Fotos und Grafiken auf dieser Website sind urheberrechtlich geschützt. Eine Verwendung außerhalb dieser Website ist nur mit meiner vorherigen Zustimmung erlaubt.
+  </p>
+</LegalLayout>

@@ -1,0 +1,97 @@
+---
+import Cta from './Cta.astro';
+import { mailHref, routes, site, telHref, whatsappHref } from '../data/site';
+---
+
+<section id="kontakt" class="surface-dark bg-ink text-ivory">
+  <div class="mx-auto max-w-[1440px] px-5 py-[72px] desk:px-10 desk:pt-[140px] desk:pb-[120px]">
+    <h2 class="mb-12 max-w-[1000px] font-serif text-[56px] leading-[0.95] tracking-[-1.5px] desk:text-[104px]">
+      Bereit für deine <span class="text-champagne italic">beste Saison?</span>
+    </h2>
+    <div class="mb-24 flex flex-wrap gap-3">
+      <Cta href={routes.einzelunterricht}>Einzelstunde buchen</Cta>
+      <Cta href={routes.intensivkurs} variant="secondary">Intensivkurs buchen</Cta>
+      <Cta href="#reisen" variant="secondary">Golfreise anfragen</Cta>
+    </div>
+
+    <div class="flex flex-wrap gap-16 border-t border-line-dark pt-16">
+      <div class="flex min-w-0 flex-[1_1_340px] flex-col gap-3.5 text-[17px]">
+        <p class="eyebrow mb-2 text-muted-dark">Direkter Kontakt</p>
+        <a href={telHref} class="hover-fade flex min-h-11 items-center gap-3.5 text-ivory underline hover:text-champagne">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8A96A" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>
+          {site.phone}
+        </a>
+        <a href={whatsappHref} class="hover-fade flex min-h-11 items-center gap-3.5 text-ivory underline hover:text-champagne">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8A96A" stroke-width="1.6" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"></path></svg>
+          WhatsApp schreiben
+        </a>
+        <a href={mailHref} class="hover-fade flex min-h-11 items-center gap-3.5 text-ivory underline hover:text-champagne">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8A96A" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+          {site.email}
+        </a>
+        <p class="mt-2 text-[15px] leading-[1.6] text-muted-dark">
+          {site.location.name}<br />{site.location.street}, {site.location.city}
+        </p>
+      </div>
+
+      <!-- Netlify Forms: wird erst nach dem Deploy auf Netlify verarbeitet. Honeypot statt Captcha. -->
+      <form
+        name="anfrage"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="website"
+        class="flex min-w-0 flex-[1_1_560px] flex-col gap-5"
+      >
+        <input type="hidden" name="form-name" value="anfrage" />
+        <p class="hidden" aria-hidden="true">
+          <label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+        </p>
+
+        <div class="flex flex-wrap gap-5">
+          <label class="field-label flex-[1_1_220px]">
+            Name
+            <input class="field-input" type="text" name="name" autocomplete="name" required />
+          </label>
+          <label class="field-label flex-[1_1_220px]">
+            Telefon oder E-Mail
+            <input class="field-input" type="text" name="kontakt" required />
+          </label>
+        </div>
+
+        <div class="flex flex-wrap gap-5">
+          <label class="field-label flex-[1_1_220px]">
+            Interesse
+            <select class="field-input" name="interesse">
+              <option>Einzelunterricht</option>
+              <option>Gruppenunterricht</option>
+              <option>Indoor-Training</option>
+              <option>Intensivkurs</option>
+              <option>Golfreise</option>
+            </select>
+          </label>
+          <label class="field-label flex-[1_1_220px]">
+            Niveau
+            <select class="field-input" name="niveau">
+              <option>Einsteiger</option>
+              <option>Platzreife vorhanden</option>
+              <option>Handicap unter 36</option>
+              <option>Turnierspieler</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex items-start gap-3 text-[13px] leading-normal text-muted-dark">
+          <input type="checkbox" name="datenschutz" required class="mt-0.5 size-[18px] shrink-0" />
+          <span>Ich stimme der Verarbeitung meiner Daten gemäß <a href={routes.datenschutz} class="hover-fade underline hover:text-ivory">Datenschutzerklärung</a> zu.</span>
+        </label>
+
+        <button
+          type="submit"
+          class="hover-fade press min-h-14 cursor-pointer self-start rounded-full bg-ivory hover:bg-champagne px-8 py-[18px] text-base font-bold text-ink"
+        >
+          Anfrage senden
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,10 @@
+# Netlify baut die Seite bei jedem Push auf GitHub neu.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Astro 7 braucht Node 22.23 oder neuer
+  NODE_VERSION = "24"
+
+# Die Sperre für Suchmaschinen bis zum Start steht in public/_headers.

@@ -1,0 +1,415 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Cta from '../components/Cta.astro';
+import Faq from '../components/Faq.astro';
+import Header from '../components/Header.astro';
+import JsonLd from '../components/JsonLd.astro';
+import Testimonial from '../components/Testimonial.astro';
+import { isTodo, routes, site } from '../data/site';
+import { Picture } from 'astro:assets';
+import fotoHero from '../assets/fotos/golftrainer-mannheim-alexis-szappanos-hero.jpg';
+import fotoPortraet from '../assets/fotos/golftrainer-mannheim-alexis-szappanos-portraet.jpg';
+import fotoAnalyse from '../assets/fotos/golftrainer-mannheim-videoanalyse-onform.jpg';
+import fotoPlatz from '../assets/fotos/golftrainer-alexis-szappanos-auf-dem-golfplatz.jpg';
+
+const title = 'Golftrainer Mannheim – Golfunterricht | Alexis Szappanos';
+const description =
+  `Golfunterricht in Mannheim mit PGA Professional Alexis Szappanos: Einzelstunde ab ${site.prices.einzelstunde} €, Kleingruppen, Intensivkurse, Golfreisen. Probestunde anfragen.`;
+
+// TODO: Werdegang (PGA, Nationalteam, Bundesliga, Pro-Tour) von Alexis bestätigen lassen
+const trust = [
+  { title: 'PGA', text: 'Golf Professional, PGA of Germany' },
+  { title: 'Nationalteam', text: 'Ehem. Golf Team Germany, Mannschafts-EM' },
+  { title: 'Bundesliga', text: 'Trainer 1. Liga Damen, 2025' },
+  { title: `Max. ${site.maxGroupRatio} : 1`, text: 'Schüler pro Trainer in Gruppen' },
+];
+
+const offers = [
+  {
+    title: 'Einzelunterricht',
+    text: '30, 45 oder 60 Minuten mit voller Aufmerksamkeit. Videoanalyse, Kurzspiel, Platzrunde mit dem Pro, Turniervorbereitung.',
+    price: `ab ${site.prices.einzelstunde} €`,
+    href: routes.einzelunterricht,
+  },
+  {
+    title: 'Gruppenunterricht',
+    text: `Kleingruppen ab 2 Personen, Clinics zu Kurzspiel und Driver, After-Work-Training mit Freunden oder Kollegen. 60 Minuten zu zweit ${site.prices.gruppeZweiPersonen} €, jede weitere Person +${site.prices.gruppeJedeWeitere} €.`,
+    price: `${site.prices.gruppeZweiPersonen} € zu zweit`,
+    href: routes.gruppenunterricht,
+  },
+  {
+    title: 'Intensivkurse & Golfcamps',
+    text: 'Wochenendkurs, 3-Tages-Intensiv oder Trainingswoche – kompakt, strukturiert, mit messbarem Fortschritt.',
+    price: site.prices.intensivkurs,
+    href: routes.intensivkurs,
+  },
+  {
+    title: 'Golfreisen mit dem Pro',
+    text: 'Eine Woche Sonne, tägliches Training und begleitete Runden auf Top-Plätzen – in kleiner Gruppe.',
+    price: site.prices.golfreise,
+    href: '#reisen',
+  },
+];
+
+const pillars = [
+  {
+    title: 'Diagnose',
+    text: 'Videoanalyse von Schwung, Setup und Ballflug – wir finden die eine Ursache, die am meisten kostet.',
+    icon: '<circle cx="18" cy="18" r="14"/><path d="M18 4v28M4 18h28"/>',
+  },
+  {
+    title: 'Langes Spiel',
+    text: 'Ein wiederholbarer Schwung statt Tipps von der Range: Treffmoment, Richtung, Länge.',
+    icon: '<path d="M6 30C10 14 22 8 30 6"/><circle cx="30" cy="6" r="2.5"/>',
+  },
+  {
+    title: 'Kurzspiel',
+    text: 'Pitchen, Chippen, Bunker, Putten – hier liegen die schnellsten Schläge, die du sparen kannst.',
+    icon: '<ellipse cx="18" cy="28" rx="13" ry="3"/><path d="M18 28V6l9 4-9 4"/>',
+  },
+  {
+    title: 'Platz & Kopf',
+    text: 'Strategie, Routine und mentale Stärke – damit das Training auch auf der Runde ankommt.',
+    icon: '<path d="M4 30h28M8 30V18l10-10 10 10v12"/>',
+  },
+];
+
+const facts = [
+  { label: 'Verband', value: 'PGA of Germany' },
+  { label: 'Lizenzen', value: site.licenses.join(', ') },
+  { label: 'Spielerkarriere', value: 'Golf Team Germany' },
+  { label: 'Trainer', value: 'Bundesliga, 1. Liga' },
+];
+
+// "im The Golfloft Bensheim und bei Indoor Golf Weinheim"
+const indoorText = `im ${site.indoorLocations[0].name} und bei ${site.indoorLocations[1].name}`;
+
+const faqs = [
+  {
+    question: 'Ich habe noch nie Golf gespielt – ist das ein Problem?',
+    answer: 'Überhaupt nicht. Wir beginnen mit Griff, Stand und kurzen Schlägen und bauen Schritt für Schritt auf – bis zur Platzreife und darüber hinaus.',
+  },
+  {
+    question: 'Brauche ich eigene Schläger?',
+    answer: 'Ja, zum Unterricht bringst du eigene Schläger mit. Wenn du noch keine hast, berät dich Alexis gern, welche Schläger zu deinem Spiel und Budget passen.',
+  },
+  {
+    question: 'Wo findet der Golfunterricht statt?',
+    answer: `Draußen im ${site.location.shortName}, ${site.location.street}, ${site.location.city} – gut erreichbar aus Mannheim, Heidelberg, Ludwigshafen und Weinheim. Indoor trainierst du ${indoorText}.`,
+  },
+  {
+    question: 'Kann ich auch im Winter oder bei Regen trainieren?',
+    answer: `Ja. Für das Indoor-Training geht es ${indoorText}. So trainierst du das ganze Jahr, unabhängig vom Wetter.`,
+  },
+  {
+    question: 'Intensivkurs oder Einzelstunde – was passt zu mir?',
+    answer: 'Einzelstunden sind flexibel und ganz auf dich zugeschnitten. Ein Intensivkurs bündelt mehrere Tage Training in kleiner Gruppe – ideal für schnelle Fortschritte.',
+  },
+];
+
+// Im Schema stehen nur gesicherte Daten: Antworten und Felder mit TODO bleiben draußen.
+const schemaFaqs = faqs.filter((faq) => !faq.answer.includes('TODO:'));
+const known = (value: string) => (isTodo(value) ? undefined : value);
+
+const businessSchema = {
+  '@type': 'SportsActivityLocation',
+  name: site.brand,
+  description,
+  url: new URL('/', Astro.site).href,
+  telephone: known(site.phone),
+  email: known(site.email),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.location.street,
+    postalCode: site.location.zip,
+    addressLocality: site.location.locality,
+    addressCountry: 'DE',
+  },
+  areaServed: site.areaServed.map((name) => ({ '@type': 'City', name })),
+  priceRange: `ab ${site.prices.einzelstunde} €`,
+  sameAs: [site.googleProfile],
+  // TODO: geo, openingHoursSpecification und weitere sameAs (Instagram, PGA-Profil) ergänzen
+  // aggregateRating erst mit echten Bewertungen auf der eigenen Seite
+};
+
+const hasReviews = site.testimonials.length > 0;
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: schemaFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <Fragment slot="head">
+    <JsonLd data={businessSchema} />
+    <JsonLd data={faqSchema} />
+  </Fragment>
+
+  <!-- HERO -->
+  <!-- Mobil: --fade ist die Höhe, ab der das Foto ausblendet. Sie wächst mit der Breite, damit das Gesicht frei bleibt. -->
+  <section class="surface-dark relative flex min-h-[720px] flex-col bg-ink text-ivory [--fade:max(370px,calc(100px+60vw))] desk:min-h-[860px]">
+    <!-- TODO: Laut Design ist hier ein Foto im Durchschwung im Gegenlicht vorgesehen, sobald es eines gibt -->
+    <div class="absolute inset-0 overflow-hidden border-b border-line-darker bg-ink-soft">
+      <!-- Auf sehr breiten Bildschirmen bleibt das Foto in einem Rahmen von höchstens 1680 px.
+           Sonst wird es viel breiter als hoch, und object-cover schneidet das Gesicht bis auf die Stirn ab. -->
+      <div class="relative mx-auto h-full w-full max-w-[1680px]">
+        <Picture
+          src={fotoHero}
+          formats={['avif', 'webp']}
+          widths={[480, 800, 1200, 1557]}
+          sizes="(min-width: 1680px) 1040px, (min-width: 901px) 62vw, 100vw"
+          alt="Alexis Szappanos, Golftrainer in Mannheim, mit verschränkten Armen auf dem Golfplatz"
+          loading="eager"
+          fetchpriority="high"
+          class="absolute top-[100px] right-0 h-[max(620px,var(--fade))] w-full object-cover object-top saturate-[.8] desk:top-0 desk:h-full desk:w-[62%]"
+        />
+        <!-- Verlauf hält Text und Navigation über dem Foto lesbar -->
+        <div
+          class="absolute inset-0 bg-[linear-gradient(to_bottom,var(--color-ink-soft)_100px,transparent_210px,transparent_var(--fade),var(--color-ink-soft)_calc(var(--fade)+95px))] desk:hidden"
+        >
+        </div>
+        <div
+          class="absolute inset-0 hidden bg-[linear-gradient(to_right,var(--color-ink-soft)_38%,color-mix(in_srgb,var(--color-ink-soft)_55%,transparent)_58%,transparent_85%),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-ink-soft)_85%,transparent),transparent_22%,transparent_70%,color-mix(in_srgb,var(--color-ink-soft)_70%,transparent))] desk:block"
+        >
+        </div>
+        <!-- Ab 1680 px läuft das Foto rechts weich in den Hintergrund aus statt hart zu enden -->
+        <div
+          class="absolute inset-0 hidden bg-[linear-gradient(to_left,var(--color-ink-soft),transparent_14%)] min-[1680px]:block"
+        >
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute inset-x-0 top-0 z-20 desk:relative">
+      <Header />
+    </div>
+
+    <div class="relative z-10 mx-auto box-border flex w-full max-w-[1360px] grow flex-col justify-end gap-8 px-5 pt-[calc(var(--fade)+98px)] pb-[72px] desk:px-10 desk:pt-20 desk:pb-16">
+      <!-- Der Ortsbegriff steht mit in der H1, damit das Hauptkeyword enthalten ist (CLAUDE.md, Abschnitt 5). -->
+      <h1 class="max-w-[900px] font-serif text-[56px] leading-[0.92] tracking-[-2px] desk:text-[112px]">
+        <span class="eyebrow mb-8 block leading-normal text-champagne">Golftrainer Mannheim · Rhein-Neckar</span>{" "}
+        Spiel das Golf, <br /><span class="text-ivory-dim italic">das in dir steckt.</span>
+      </h1>
+      <div class="flex flex-wrap items-end justify-between gap-8">
+        <p class="max-w-[520px] text-[19px] leading-[1.6] text-ivory-lead">
+          Golfunterricht mit Alexis Szappanos, PGA Golf Professional, ehemaliger Nationalspieler und Bundesliga-Trainer. Einzelstunden, Kleingruppen, Intensivkurse und Golfreisen.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <Cta href="#kontakt">Probestunde anfragen</Cta>
+          <Cta href="#angebote" variant="secondary" class="bg-ink/70">Alle Angebote</Cta>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-10 border-t border-line-dark bg-ink">
+      <ul class="mx-auto flex max-w-[1440px] flex-wrap px-5 desk:px-10">
+        {
+          trust.map((item) => (
+            <li class="flex flex-[1_1_220px] flex-col gap-1 border-b border-line-darker py-[26px] pr-6 last:border-b-0 desk:flex-[1_1_180px] desk:border-r desk:border-b-0 desk:px-6 desk:first:pl-0 desk:last:border-r-0 desk:last:pr-0">
+              <span class="font-serif text-[26px]">{item.title}</span>
+              <span class="text-[13px] text-muted-dark">{item.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- N° 01 PHILOSOPHIE -->
+  <section class="mx-auto box-border flex max-w-[1360px] flex-wrap gap-16 px-5 py-[72px] desk:px-10 desk:pt-[140px] desk:pb-[120px]">
+    <p class="eyebrow flex-[0_1_220px] text-brass">N° 01 — Philosophie</p>
+    <div class="flex min-w-0 flex-[1_1_640px] flex-col gap-8">
+      <p class="font-serif text-[42px] leading-[1.12] desk:text-[52px]">
+        Kein Schwung von der Stange. Ich baue auf dem auf, was du mitbringst – und mache daraus ein Spiel, das auch unter Druck <span class="text-brass italic">hält.</span>
+      </p>
+      <p class="max-w-[680px] text-lg leading-[1.75] text-text-soft">
+        Vom ersten Schlag bis zur Turniervorbereitung: Du trainierst mit jemandem, der den Sport auf Nationalmannschafts- und Bundesliga-Niveau kennt – als Spieler und als Trainer. Mitten in der Metropolregion Rhein-Neckar, gut erreichbar aus Mannheim, Heidelberg, Ludwigshafen und Viernheim.
+      </p>
+    </div>
+  </section>
+
+  <!-- N° 02 ANGEBOTE -->
+  <section id="angebote" class="border-y border-line bg-white">
+    <div class="mx-auto max-w-[1440px] px-5 py-[72px] desk:px-10 desk:py-[120px]">
+      <div class="mb-16 flex flex-wrap items-end justify-between gap-6">
+        <div class="flex flex-col gap-4">
+          <p class="eyebrow text-brass">N° 02 — Angebote</p>
+          <h2 class="font-serif text-[42px] leading-none desk:text-[68px]">Golfunterricht in Mannheim</h2>
+        </div>
+        <a href={routes.preise} class="hover-fade text-[15px] font-bold text-brass underline hover:text-text">Alle Preise ansehen <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="flex flex-col border-t border-text">
+        {
+          offers.map((offer, index) => (
+            <a href={offer.href} class="lift flex flex-wrap items-center gap-x-12 gap-y-6 border-b border-line py-10 text-text no-underline">
+              <span class="flex-[0_0_72px] font-serif text-[22px] text-muted">{String(index + 1).padStart(2, '0')}</span>
+              <h3 class="flex-[1_1_320px] font-serif text-[44px] leading-none">{offer.title}</h3>
+              <p class="flex-[1_1_380px] text-base leading-[1.6] text-muted">{offer.text}</p>
+              <span class="flex-[1_1_100%] text-left text-base font-bold desk:flex-[0_0_180px] desk:text-right">{offer.price} <span aria-hidden="true">→</span></span>
+            </a>
+          ))
+        }
+      </div>
+      <p class="mt-6 text-sm text-muted">Alle Preise inkl. MwSt.</p>
+    </div>
+  </section>
+
+  <!-- N° 03 METHODE -->
+  <section id="methode" class="surface-dark bg-ink text-ivory">
+    <div class="mx-auto max-w-[1440px] px-5 py-[72px] desk:px-10 desk:py-[140px]">
+      <div class="mb-[72px] flex flex-wrap gap-16">
+        <p class="eyebrow flex-[0_1_220px] text-champagne">N° 03 — Methode</p>
+        <div class="flex min-w-0 flex-[1_1_640px] flex-col gap-6">
+          <h2 class="font-serif text-[42px] leading-none desk:text-[68px]">Vier Säulen. Ein Plan.</h2>
+          <p class="max-w-[620px] text-lg leading-[1.7] text-ivory-dim">
+            Jede Stunde zahlt auf einen klaren Plan ein – so, wie im Leistungssport trainiert wird, nur auf dein Niveau übersetzt.
+          </p>
+        </div>
+      </div>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-px border border-line-dark bg-line-dark">
+        {
+          pillars.map((pillar) => (
+            <div class="flex min-h-[360px] flex-col gap-4 bg-ink px-8 py-10">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#C8A96A" stroke-width="1.4" aria-hidden="true" set:html={pillar.icon} />
+              <h3 class="font-serif text-[32px]">{pillar.title}</h3>
+              <p class="text-[15px] leading-[1.65] text-ivory-dim">{pillar.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- N° 04 UEBER ALEXIS -->
+  <section id="ueber" class="mx-auto box-border flex max-w-[1360px] flex-wrap items-stretch gap-20 px-5 py-[72px] desk:px-10 desk:py-[140px]">
+    <!-- TODO: Original in höherer Auflösung besorgen (aktuell 612 × 612 px) -->
+    <div class="relative min-h-[620px] min-w-0 flex-[1_1_440px] overflow-hidden bg-photo-light">
+      <Picture
+        src={fotoPortraet}
+        formats={['avif', 'webp']}
+        widths={[400, 612]}
+        sizes="(min-width: 901px) 45vw, 100vw"
+        alt="Porträt von Alexis Szappanos im dunklen Poloshirt auf der Driving Range"
+        loading="lazy"
+        class="absolute inset-0 size-full object-cover"
+      />
+    </div>
+    <div class="flex min-w-0 flex-[1_1_520px] flex-col justify-center gap-7">
+      <p class="eyebrow text-brass">N° 04 — Über Alexis</p>
+      <h2 class="font-serif text-[42px] leading-[1.02] desk:text-[64px]">Vom Nationalteam auf deine Driving Range.</h2>
+      <p class="text-[17px] leading-[1.75] text-text-soft">
+        Alexis hat für Deutschland bei der Mannschafts-EM gespielt, auf der Pro-Tour aufgeteet und zuletzt die Erstliga-Damen des Frankfurter GC trainiert. Heute bringt er diese Erfahrung in die Region zurück, in der seine Golfkarriere begann.
+      </p>
+      <div class="grid grid-cols-2 border-t border-line-warm">
+        {
+          facts.map((fact, index) => (
+            <div class:list={['flex flex-col gap-1 border-b border-line-warm py-5', index % 2 === 0 ? 'pr-4' : 'pl-4']}>
+              <span class="text-xs font-semibold tracking-[1.5px] text-muted uppercase">{fact.label}</span>
+              <span class="text-base font-semibold">{fact.value}</span>
+            </div>
+          ))
+        }
+      </div>
+      <a href={routes.ueberMich} class="hover-fade self-start text-base font-bold text-brass underline hover:text-text">Ganzer Werdegang <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- N° 05 TECHNOLOGIE -->
+  <section class="bg-sand">
+    <div class="mx-auto flex max-w-[1440px] flex-wrap items-center gap-16 px-5 py-[72px] desk:px-10 desk:py-[120px]">
+      <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-[22px]">
+        <p class="eyebrow text-brass">N° 05 — Technologie</p>
+        <h2 class="font-serif text-[42px] leading-[1.04] desk:text-[56px]">Sehen, was im Schwung passiert.</h2>
+        <p class="text-[17px] leading-[1.7] text-text-soft">
+          Videoanalyse aus mehreren Perspektiven mit {site.analysisApp} zeigt schwarz auf weiß, woran wir arbeiten und wie sich dein Spiel verändert. Deine Videos mit allen Markierungen siehst du dir danach privat zu Hause noch einmal an.
+        </p>
+      </div>
+      <!-- TODO: Bildrechte klären: Wer ist zu sehen, liegt eine Einwilligung vor bzw. stammt der Screenshot von OnForm? Am besten durch eigene Aufnahme aus Alexis' Unterricht ersetzen. -->
+      <div class="relative aspect-[3/2] min-w-0 flex-[1_1_560px] overflow-hidden bg-ink-soft">
+        <Picture
+          src={fotoAnalyse}
+          formats={['avif', 'webp']}
+          widths={[500, 1000]}
+          sizes="(min-width: 901px) 50vw, 100vw"
+          alt="Videoanalyse in der App OnForm: zwei Golfschwünge nebeneinander, mit Hilfslinien zu Kopf, Wirbelsäule und Standposition"
+          loading="lazy"
+          class="absolute inset-0 size-full object-cover"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- N° 06 GOLFREISEN -->
+  <section id="reisen" class="surface-dark bg-ink text-ivory">
+    <div class="flex flex-wrap">
+      <!-- TODO: Zwischenlösung (554 × 554 px). Laut Design: Reiseziel, Golfplatz am Meer, Abendstimmung -->
+      <div class="relative min-h-[680px] flex-[1_1_560px] overflow-hidden bg-ink-photo">
+        <Picture
+          src={fotoPlatz}
+          formats={['avif', 'webp']}
+          widths={[400, 554]}
+          sizes="(min-width: 901px) 50vw, 100vw"
+          alt="Alexis Szappanos lacht auf dem Golfplatz"
+          loading="lazy"
+          class="absolute inset-0 size-full object-cover"
+        />
+      </div>
+      <div class="box-border flex min-w-0 flex-[1_1_520px] flex-col justify-center gap-7 px-5 py-[72px] desk:px-16 desk:py-[120px]">
+        <p class="eyebrow text-champagne">N° 06 — Golfreisen mit Golflehrer</p>
+        <h2 class="font-serif text-[42px] leading-none desk:text-[64px]">Trainieren, wo der Winter keine Rolle spielt.</h2>
+        <p class="text-[17px] leading-[1.7] text-ivory-dim">
+          Tägliches Training, begleitete Runden und Zeit für alles dazwischen. Kleine Gruppe, damit jeder echte Fortschritte mit nach Hause nimmt.
+        </p>
+        <!-- Noch keine festen Reisen. Sobald es welche gibt: Liste mit Ziel, Datum, Preis und Reiseveranstalter (siehe site.ts) -->
+        <div class="flex flex-col border-t border-line-dark">
+          <div class="flex flex-wrap justify-between gap-4 border-b border-line-dark py-[18px]">
+            <span class="font-serif text-[26px]">Reiseziele &amp; Termine</span>
+            <span class="text-[15px] text-ivory-dim">{site.prices.golfreise}</span>
+          </div>
+        </div>
+        <Cta href="#kontakt" class="self-start">Golfreise anfragen</Cta>
+      </div>
+    </div>
+  </section>
+
+  <!-- N° 07 STIMMEN: erscheint erst, wenn echte Bewertungen in site.ts stehen -->
+  {
+    hasReviews && (
+      <section class="mx-auto box-border max-w-[1360px] px-5 py-[72px] desk:px-10 desk:py-[140px]">
+        <div class="mb-14 flex flex-wrap items-end justify-between gap-6">
+          <div class="flex flex-col gap-4">
+            <p class="eyebrow text-brass">N° 07 — Stimmen</p>
+            <h2 class="font-serif text-[42px] leading-none desk:text-[64px]">Was Schüler sagen</h2>
+          </div>
+          {site.googleRating && (
+            <span class="text-[15px] text-muted">
+              ★ {site.googleRating.stars} · {site.googleRating.count} Google-Bewertungen
+            </span>
+          )}
+        </div>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5">
+          {site.testimonials.map((item) => <Testimonial quote={item.quote} author={item.author} />)}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- FAQ (N° 08, ohne Stimmen N° 07) -->
+  <section class="border-t border-line bg-white">
+    <div class="mx-auto flex max-w-[1440px] flex-wrap gap-16 px-5 py-[72px] desk:px-10 desk:py-[120px]">
+      <div class="flex flex-[0_1_380px] flex-col gap-4">
+        <p class="eyebrow text-brass">N° {hasReviews ? '08' : '07'} — Fragen</p>
+        <h2 class="font-serif text-[42px] leading-[1.04] desk:text-[56px]">Häufige Fragen</h2>
+      </div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <ContactSection />
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+interface Props {
+  items: { question: string; answer: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="min-w-0 flex-[1_1_560px] border-t border-text">
+  {
+    items.map((item) => (
+      <details class="border-b border-line py-6">
+        <summary class="hover-fade min-h-8 cursor-pointer text-[19px] font-semibold hover:text-brass">{item.question}</summary>
+        <p class="mt-3.5 text-base leading-[1.7] text-text-soft">{item.answer}</p>
+      </details>
+    ))
+  }
+</div>

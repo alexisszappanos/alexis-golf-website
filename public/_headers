@@ -1,0 +1,5 @@
+# Bis zum offiziellen Start nicht in Suchmaschinen aufnehmen.
+# Gilt bei Git-Deploy und beim Hochladen per Drag & Drop.
+# TODO: Zum Livegang mit der Domain alexis-golf.de entfernen.
+/*
+  X-Robots-Tag: noindex, nofollow

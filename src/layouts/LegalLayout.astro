@@ -1,0 +1,49 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  /** Pfad der Seite, z. B. '/impressum/' */
+  path: string;
+  stand?: string;
+}
+
+const { title, description, heading, path, stand } = Astro.props;
+
+const breadcrumbSchema = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Startseite', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: heading, item: new URL(path, Astro.site).href },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} robots="noindex, follow">
+  <Fragment slot="head">
+    <JsonLd data={breadcrumbSchema} />
+  </Fragment>
+
+  <div class="surface-dark bg-ink text-ivory">
+    <Header />
+    <div class="mx-auto max-w-[1440px] px-5 pt-10 pb-16 desk:px-10 desk:pt-16 desk:pb-24">
+      <nav aria-label="Brotkrumen" class="mb-6 text-sm text-muted-dark">
+        <a href="/" class="hover-fade text-ivory-dim underline hover:text-champagne">Startseite</a>
+        <span aria-hidden="true"> / </span>
+        <span aria-current="page">{heading}</span>
+      </nav>
+      <h1 class="font-serif text-[48px] leading-none tracking-[-1px] desk:text-[80px]">{heading}</h1>
+      {stand && <p class="mt-5 text-[15px] text-muted-dark">Stand: {stand}</p>}
+    </div>
+  </div>
+
+  <main class="mx-auto max-w-[1440px] px-5 py-16 desk:px-10 desk:py-24">
+    <div class="legal max-w-[760px]">
+      <slot />
+    </div>
+  </main>
+</BaseLayout>

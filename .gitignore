@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env
+# Lokale Vorschau-Datei, wird mit scripts/vorschau.py erzeugt
+vorschau-golftrainer-mannheim.html
+# Lokale Einstellungen
+.claude/settings.local.json
+.netlify/
+alexis-golf-website*.zip
+
+# Interne Unterlagen, nur lokal (Repo ist öffentlich)
+CLAUDE.md
+START.md
+NETLIFY-EINRICHTEN.md
+design/

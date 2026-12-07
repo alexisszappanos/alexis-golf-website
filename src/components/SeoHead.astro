@@ -1,0 +1,39 @@
+---
+import serifNormal from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
+import serifItalic from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** z. B. 'noindex, follow' für Rechtstexte */
+  robots?: string;
+}
+
+const { title, description, robots } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{robots && <meta name="robots" content={robots} />}
+<link rel="canonical" href={canonical} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta name="theme-color" content="#121211" />
+
+<!-- Hero-Schrift vorladen, damit die H1 als LCP schnell steht -->
+<link rel="preload" href={serifNormal} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={serifItalic} as="font" type="font/woff2" crossorigin />
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<!-- TODO: og:image ergänzen, sobald echte Fotos vorliegen -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
