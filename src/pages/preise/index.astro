@@ -1,19 +1,21 @@
 ---
 import ServiceLayout from '../../layouts/ServiceLayout.astro';
-import { routes, site } from '../../data/site';
+import { groupPrice, routes, site } from '../../data/site';
+
+const euro = (value: number) => value.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 
 const path = routes.preise;
 const p = site.prices;
 
 const title = 'Golfstunde Preis Mannheim – alle Preise | Alexis Szappanos';
-const description = `Was kostet eine Golfstunde? Einzelstunde ${p.einzelstunde} € (${p.einzelstundeDauer} Min.), Gruppenstunde ${p.gruppe} € (${p.gruppeDauer} Min., ganze Gruppe). Alle Preise inkl. MwSt.`;
+const description = `Was kostet eine Golfstunde? Einzelstunde ${p.einzelstunde} € (${p.einzelstundeDauer} Min.), Gruppenstunde zu zweit ${p.gruppe} € (${p.gruppeDauer} Min.), +${p.gruppeJedeWeitere} € je weitere Person.`;
 
 const rows = [
   { name: 'Einzelstunde', detail: `${p.einzelstundeDauer} Minuten, 1 Person`, price: `${p.einzelstunde} €`, href: routes.einzelunterricht },
   {
     name: 'Gruppenstunde',
-    detail: `${p.gruppeDauer} Minuten, ab 2 bis ${site.maxGroupRatio} Personen, Preis für die ganze Gruppe`,
-    price: `${p.gruppe} €`,
+    detail: `${p.gruppeDauer} Minuten, 2 Personen, jede weitere Person +${p.gruppeJedeWeitere} €, bis ${site.maxGroupRatio} Personen`,
+    price: `ab ${p.gruppe} €`,
     href: routes.gruppenunterricht,
   },
   { name: 'Indoor-Training', detail: `${site.indoorLocations.map((l) => l.name).join(' oder ')}`, price: 'Auf Anfrage', href: routes.indoor },
@@ -24,11 +26,11 @@ const rows = [
 const faqs = [
   {
     question: 'Was kostet eine Golfstunde bei Alexis Szappanos?',
-    answer: `Eine Einzelstunde (${p.einzelstundeDauer} Minuten) kostet ${p.einzelstunde} €. Eine Gruppenstunde (${p.gruppeDauer} Minuten) kostet ${p.gruppe} € für die ganze Gruppe ab 2 Personen. Alle Preise inkl. MwSt.`,
+    answer: `Eine Einzelstunde (${p.einzelstundeDauer} Minuten) kostet ${p.einzelstunde} €. Eine Gruppenstunde (${p.gruppeDauer} Minuten) kostet zu zweit ${p.gruppe} €, jede weitere Person ${p.gruppeJedeWeitere} € mehr. Alle Preise inkl. MwSt.`,
   },
   {
     question: 'Wie teilt sich der Preis in der Gruppe auf?',
-    answer: `Die ${p.gruppe} € gelten für die ganze Gruppe. Zu zweit zahlt jeder 52,50 €, zu dritt 35,00 €, zu viert 26,25 €.`,
+    answer: `Der Preis gilt für die ganze Gruppe: zu zweit ${groupPrice(2)} €, zu dritt ${groupPrice(3)} €, zu viert ${groupPrice(4)} €. Pro Person sind das ${euro(groupPrice(2) / 2)}, ${euro(groupPrice(3) / 3)} und ${euro(groupPrice(4) / 4)}.`,
   },
   {
     question: 'Sind die Preise inklusive Mehrwertsteuer?',
@@ -71,6 +73,6 @@ const faqs = [
     Im <a href={routes.einzelunterricht}>Einzelunterricht</a> geht es {p.einzelstundeDauer} Minuten nur um deinen Schwung. Das ist der schnellste Weg, an einer bestimmten Schwäche zu arbeiten.
   </p>
   <p>
-    Im <a href={routes.gruppenunterricht}>Gruppenunterricht</a> trainiert ihr {p.gruppeDauer} Minuten gemeinsam und teilt euch den Preis. Zu viert kostet die Stunde 26,25 € pro Person. Das ist die günstigste Art, mit einem PGA Professional zu trainieren.
+    Im <a href={routes.gruppenunterricht}>Gruppenunterricht</a> trainiert ihr {p.gruppeDauer} Minuten gemeinsam und teilt euch den Preis. Zu viert kostet die Stunde {groupPrice(4)} €, also {euro(groupPrice(4) / 4)} pro Person. Das ist die günstigste Art, mit einem PGA Professional zu trainieren.
   </p>
 </ServiceLayout>

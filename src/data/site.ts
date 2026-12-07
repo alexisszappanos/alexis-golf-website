@@ -53,8 +53,9 @@ export const site = {
   prices: {
     einzelstunde: '78',
     einzelstundeDauer: '45',
-    /** Ab 2 Teilnehmern, Gesamtpreis für die ganze Gruppe, 60 Min. (laut Marvin, 07.12.2026) */
+    /** Gruppenstunde 60 Min.: 105 € für 2 Personen, jede weitere Person +5 € (Gesamtpreis, korrigiert laut Marvin, 07.12.2026) */
     gruppe: '105',
+    gruppeJedeWeitere: '5',
     gruppeDauer: '60',
     intensivkurs: 'Auf Anfrage',
     golfreise: 'Auf Anfrage',
@@ -77,6 +78,10 @@ export const site = {
   googleRating: null as { stars: string; count: string } | null,
   testimonials: [] as { quote: string; author: string }[],
 };
+
+/** Gesamtpreis einer Gruppenstunde für n Personen (ab 2) */
+export const groupPrice = (personen: number) =>
+  Number(site.prices.gruppe) + (personen - 2) * Number(site.prices.gruppeJedeWeitere);
 
 export const routes = {
   home: '/',

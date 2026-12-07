@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { routes } from '../data/site';
 
 const links = [
   { href: '/#angebote', label: 'Angebote' },
@@ -8,10 +9,22 @@ const links = [
   { href: '/#ueber', label: 'Über Alexis' },
   { href: '/#kontakt', label: 'Kontakt' },
 ];
+
+// Handy-Menü: alle Angebotsseiten direkt erreichbar, dazu die Abschnitte der Startseite
+const mobileLinks = [
+  { href: routes.einzelunterricht, label: 'Einzelunterricht' },
+  { href: routes.gruppenunterricht, label: 'Gruppenunterricht' },
+  { href: routes.indoor, label: 'Indoor-Training' },
+  { href: routes.intensivkurs, label: 'Intensivkurse' },
+  { href: '/#reisen', label: 'Golfreisen' },
+  { href: routes.preise, label: 'Preise' },
+  { href: routes.ueberMich, label: 'Über Alexis' },
+  { href: '/#kontakt', label: 'Kontakt' },
+];
 ---
 
-<header class="relative z-10">
-  <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-6 px-5 py-7 desk:px-10">
+<header class="relative z-10" data-site-header>
+  <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-5 py-7 desk:flex-wrap desk:gap-6 desk:px-10">
     <Logo />
     <nav aria-label="Hauptnavigation" class="hidden gap-8 text-sm font-medium desk:flex">
       {links.map((link) => <a href={link.href} class="hover-fade text-ivory-nav no-underline hover:text-champagne">{link.label}</a>)}
@@ -22,5 +35,70 @@ const links = [
     >
       Termin buchen
     </a>
+
+    <!-- Handy: Menü-Knopf mit drei Strichen -->
+    <button
+      type="button"
+      class="press -mr-2.5 flex size-12 shrink-0 items-center justify-center rounded-full text-ivory desk:hidden"
+      aria-expanded="false"
+      aria-controls="handy-menue"
+      aria-label="Menü öffnen"
+      data-menu-toggle
+    >
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path data-icon-open d="M4 8h18M4 13h18M4 18h18"></path>
+        <path data-icon-close class="hidden" d="M6 6l14 14M20 6L6 20"></path>
+      </svg>
+    </button>
   </div>
+
+  <nav
+    id="handy-menue"
+    aria-label="Menü"
+    class="surface-dark absolute inset-x-0 top-full hidden border-y border-line-dark bg-ink shadow-[0_24px_40px_rgba(0,0,0,0.45)] desk:hidden"
+    data-menu
+  >
+    <ul class="mx-auto flex max-w-[1440px] flex-col px-5 py-3">
+      {
+        mobileLinks.map((link) => (
+          <li class="border-b border-line-darker last:border-b-0">
+            <a href={link.href} class="hover-fade flex min-h-14 items-center font-serif text-[26px] text-ivory no-underline hover:text-champagne">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
 </header>
+
+<script>
+  // Öffnet und schließt das Handy-Menü. Schließt auch bei Klick auf einen Link, mit Escape und beim Wechsel auf Desktop-Breite.
+  for (const header of document.querySelectorAll<HTMLElement>('[data-site-header]')) {
+    const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+    const menu = header.querySelector<HTMLElement>('[data-menu]');
+    if (!toggle || !menu) continue;
+
+    const setOpen = (open: boolean) => {
+      menu.classList.toggle('hidden', !open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+      toggle.querySelector('[data-icon-open]')?.classList.toggle('hidden', open);
+      toggle.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
+    };
+
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    menu.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    matchMedia('(width >= 56.3125rem)').addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>

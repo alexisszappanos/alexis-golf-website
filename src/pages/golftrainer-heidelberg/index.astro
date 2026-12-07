@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     question: 'Was kostet eine Golfstunde?',
-    answer: `Eine Einzelstunde (${site.prices.einzelstundeDauer} Minuten) kostet ${site.prices.einzelstunde} €, eine Gruppenstunde (${site.prices.gruppeDauer} Minuten) ${site.prices.gruppe} € für die ganze Gruppe. Alle Preise inkl. MwSt.`,
+    answer: `Eine Einzelstunde (${site.prices.einzelstundeDauer} Minuten) kostet ${site.prices.einzelstunde} €, eine Gruppenstunde (${site.prices.gruppeDauer} Minuten) zu zweit ${site.prices.gruppe} €, jede weitere Person +${site.prices.gruppeJedeWeitere} €. Alle Preise inkl. MwSt.`,
   },
 ];
 ---
@@ -54,7 +54,7 @@ const faqs = [
 
   <h2>Angebote</h2>
   <p>
-    Im <a href={routes.einzelunterricht}>Einzelunterricht</a> arbeitet Alexis {site.prices.einzelstundeDauer} Minuten nur an deinem Schwung, für {site.prices.einzelstunde} €. Im <a href={routes.gruppenunterricht}>Gruppenunterricht</a> trainierst du mit Freunden, Partner oder Kollegen, {site.prices.gruppeDauer} Minuten für {site.prices.gruppe} € für die ganze Gruppe. Dazu kommen <a href={routes.intensivkurs}>Intensivkurse</a> über mehrere Tage und im Winter das <a href={routes.indoor}>Indoor-Training</a>.
+    Im <a href={routes.einzelunterricht}>Einzelunterricht</a> arbeitet Alexis {site.prices.einzelstundeDauer} Minuten nur an deinem Schwung, für {site.prices.einzelstunde} €. Im <a href={routes.gruppenunterricht}>Gruppenunterricht</a> trainierst du mit Freunden, Partner oder Kollegen, {site.prices.gruppeDauer} Minuten zu zweit für {site.prices.gruppe} €, jede weitere Person +{site.prices.gruppeJedeWeitere} €. Dazu kommen <a href={routes.intensivkurs}>Intensivkurse</a> über mehrere Tage und im Winter das <a href={routes.indoor}>Indoor-Training</a>.
   </p>
   <p>
     Wer schon in Heidelberg Mitglied in einem Club ist und zusätzlich mit einem eigenen Trainer arbeiten möchte, ist ebenfalls willkommen. Schreib einfach, was du dir vorstellst.

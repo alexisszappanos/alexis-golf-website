@@ -1,22 +1,27 @@
 ---
 import ServiceLayout from '../../layouts/ServiceLayout.astro';
-import { routes, site } from '../../data/site';
+import { groupPrice, routes, site } from '../../data/site';
 
 const path = routes.gruppenunterricht;
 const preis = Number(site.prices.gruppe);
+const plus = site.prices.gruppeJedeWeitere;
 const dauer = `${site.prices.gruppeDauer} Minuten`;
 const max = Number(site.maxGroupRatio);
 const euro = (value: number) => value.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
-// Rechenbeispiele: Gesamtpreis geteilt durch die Zahl der Teilnehmer
-const beispiele = [2, 3, 4, max].map((personen) => ({ personen, proKopf: euro(preis / personen) }));
+// Rechenbeispiele: 105 € für 2 Personen, jede weitere +5 €, geteilt durch die Zahl der Teilnehmer
+const beispiele = [2, 3, 4, max].map((personen) => ({
+  personen,
+  gesamt: euro(groupPrice(personen)),
+  proKopf: euro(groupPrice(personen) / personen),
+}));
 
 const title = 'Golf Gruppenunterricht Mannheim | Alexis Szappanos';
-const description = `Golf-Gruppenunterricht in Mannheim: ${dauer} für ${preis} € pro Gruppe, ab 2 bis ${max} Personen. Mit PGA Professional Alexis Szappanos. Jetzt anfragen.`;
+const description = `Golf-Gruppenunterricht in Mannheim: ${dauer} zu zweit für ${preis} €, jede weitere Person +${plus} €, bis ${max} Personen. Mit PGA Professional Alexis Szappanos.`;
 
 const faqs = [
   {
     question: 'Was kostet der Gruppenunterricht?',
-    answer: `Eine Gruppenstunde dauert ${dauer} und kostet ${preis} € inkl. MwSt. für die ganze Gruppe. Zu zweit sind das ${beispiele[0].proKopf} pro Person, zu viert ${beispiele[2].proKopf}.`,
+    answer: `Eine Gruppenstunde dauert ${dauer} und kostet zu zweit ${preis} € inkl. MwSt., jede weitere Person kostet ${plus} € mehr. Zu dritt sind es ${beispiele[1].gesamt}, zu viert ${beispiele[2].gesamt} für die ganze Gruppe.`,
   },
   {
     question: 'Wie groß ist eine Gruppe?',
@@ -47,7 +52,7 @@ const serviceSchema = {
   areaServed: site.areaServed.map((name) => ({ '@type': 'City', name })),
   offers: {
     '@type': 'Offer',
-    name: `Gruppenstunde (${dauer}, ab 2 Personen, Preis für die ganze Gruppe)`,
+    name: `Gruppenstunde (${dauer}, 2 Personen, jede weitere Person +${plus} €)`,
     price: site.prices.gruppe,
     priceCurrency: 'EUR',
   },
@@ -60,7 +65,7 @@ const serviceSchema = {
   crumb="Gruppenunterricht"
   eyebrow="Golf Gruppenunterricht Mannheim"
   path={path}
-  intro={`Golf trainieren mit Freunden, Partner oder Kollegen: ${dauer} in der Kleingruppe für ${preis} € – der Preis gilt für die ganze Gruppe, ab 2 bis ${max} Personen.`}
+  intro={`Golf trainieren mit Freunden, Partner oder Kollegen: ${dauer} in der Kleingruppe, zu zweit ${preis} €, jede weitere Person +${plus} €. Bis zu ${max} Teilnehmer.`}
   faqs={faqs}
   schemas={[serviceSchema]}
 >
@@ -90,10 +95,10 @@ const serviceSchema = {
 
   <h2>Was eine Gruppenstunde kostet</h2>
   <p>
-    Eine Gruppenstunde dauert <strong>{dauer}</strong> und kostet <strong>{preis} €</strong> inkl. MwSt. Der Preis gilt für die ganze Gruppe, ihr teilt ihn untereinander auf:
+    Eine Gruppenstunde dauert <strong>{dauer}</strong> und kostet zu zweit <strong>{preis} €</strong> inkl. MwSt. Jede weitere Person kostet <strong>{plus} €</strong> mehr. Der Preis gilt für die ganze Gruppe, ihr teilt ihn untereinander auf:
   </p>
   <ul>
-    {beispiele.map((b) => <li>{b.personen} Personen: {b.proKopf} pro Person</li>)}
+    {beispiele.map((b) => <li>{b.personen} Personen: {b.gesamt} gesamt, {b.proKopf} pro Person</li>)}
   </ul>
   <p>
     Wer lieber ganz gezielt allein an seinem Schwung arbeitet, ist im <a href={routes.einzelunterricht}>Einzelunterricht</a> richtig. Alle Preise im Überblick stehen auf der <a href={routes.preise}>Preisseite</a>.
