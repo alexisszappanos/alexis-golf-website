@@ -1,0 +1,97 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import { Picture } from 'astro:assets';
+import { routes, site } from '../../data/site';
+import fotoPortraet from '../../assets/fotos/golftrainer-mannheim-alexis-szappanos-portraet.jpg';
+
+const path = routes.ueberMich;
+
+// TODO: Werdegang (PGA, Nationalteam, Mannschafts-EM, Pro-Tour, Bundesliga) von Alexis bestätigen lassen.
+// Bis dahin nur, was schon auf der Startseite steht – nichts ergänzen.
+const title = 'Alexis Szappanos – Golflehrer & PGA Professional';
+const description =
+  'Alexis Szappanos: PGA Golf Professional, ehemaliger Nationalspieler und Bundesliga-Trainer. Golfunterricht in Mannheim, Viernheim und Umgebung.';
+
+const stationen = [
+  { label: 'Verband', value: 'Golf Professional, PGA of Germany' },
+  { label: 'Lizenzen', value: site.licenses.join(', ') },
+  { label: 'Spielerkarriere', value: 'Golf Team Germany, Mannschafts-EM, Pro-Tour' },
+  { label: 'Trainer', value: 'Erstliga-Damen des Frankfurter GC, 2025' },
+  { label: 'Unterricht', value: `${site.location.shortName}, Indoor in ${site.indoorLocations.map((l) => l.city).join(' und ')}` },
+];
+
+const personSchema = {
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.jobTitle,
+  url: new URL(path, Astro.site).href,
+  telephone: site.phone,
+  email: site.email,
+  memberOf: { '@type': 'Organization', name: 'PGA of Germany' },
+  hasCredential: site.licenses.map((name) => ({ '@type': 'EducationalOccupationalCredential', name })),
+  workLocation: {
+    '@type': 'Place',
+    name: site.location.name,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.location.street,
+      postalCode: site.location.zip,
+      addressLocality: site.location.locality,
+      addressCountry: 'DE',
+    },
+  },
+  sameAs: [site.googleProfile],
+};
+---
+
+<ServiceLayout
+  title={title}
+  description={description}
+  crumb="Über Alexis"
+  eyebrow="Alexis Szappanos · Golf Professional"
+  path={path}
+  intro="Vom Nationalteam auf deine Driving Range: Alexis Szappanos bringt Erfahrung als Spieler und Trainer auf höchstem Niveau in die Region zurück, in der seine Golfkarriere begann."
+  schemas={[personSchema]}
+>
+  <Fragment slot="heading">Über <span class="text-ivory-dim italic">Alexis.</span></Fragment>
+
+  <div class="relative mb-14 aspect-square max-w-[460px] overflow-hidden bg-photo-light">
+    <Picture
+      src={fotoPortraet}
+      formats={['avif', 'webp']}
+      widths={[400, 612]}
+      sizes="(min-width: 500px) 460px, 100vw"
+      alt="Porträt von Alexis Szappanos im dunklen Poloshirt auf der Driving Range"
+      loading="eager"
+      class="absolute inset-0 size-full object-cover"
+    />
+  </div>
+
+  <h2>Golf auf höchstem Niveau – als Spieler und als Trainer</h2>
+  <p>
+    Alexis hat für Deutschland bei der Mannschafts-EM gespielt, auf der Pro-Tour aufgeteet und zuletzt die Erstliga-Damen des Frankfurter GC trainiert. Heute bringt er diese Erfahrung in die Region zurück, in der seine Golfkarriere begann.
+  </p>
+  <p>
+    Als Golf Professional der PGA of Germany unterrichtet er Einsteiger ebenso wie ambitionierte Spieler und Turnierspieler. Er ist {site.licenses.join(' und ')}.
+  </p>
+
+  <h2>Stationen und Qualifikationen</h2>
+  <dl class="mt-6 border-t border-line-warm">
+    {
+      stationen.map((s) => (
+        <div class="flex flex-wrap gap-x-8 gap-y-1 border-b border-line-warm py-5">
+          <dt class="flex-[0_0_180px] text-xs font-semibold tracking-[1.5px] text-muted uppercase">{s.label}</dt>
+          <dd class="min-w-0 flex-[1_1_300px] text-[17px] font-semibold">{s.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <h2>So unterrichtet Alexis</h2>
+  <p>
+    Kein Schwung von der Stange: Alexis baut auf dem auf, was du mitbringst. Jede Stunde zahlt auf einen klaren Plan ein, so wie im Leistungssport trainiert wird, nur auf dein Niveau übersetzt. Die Videoanalyse mit {site.analysisApp} zeigt, woran ihr arbeitet und wie sich dein Spiel verändert.
+  </p>
+  <p>
+    Unterricht gibt es als <a href={routes.einzelunterricht}>Einzelstunde</a>, in der <a href={routes.gruppenunterricht}>Kleingruppe</a>, als <a href={routes.intensivkurs}>Intensivkurs</a> und im Winter als <a href={routes.indoor}>Indoor-Training</a>.
+  </p>
+</ServiceLayout>

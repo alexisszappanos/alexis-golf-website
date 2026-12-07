@@ -1,0 +1,83 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import { routes, site } from '../../data/site';
+
+const path = routes.intensivkurs;
+
+// TODO: Formate, Termine, Tagesablauf und Preise mit Alexis festlegen, dann hier konkret eintragen
+const title = 'Golf Intensivkurs Rhein-Neckar | Alexis Szappanos';
+const description =
+  'Golf-Intensivkurs mit PGA Professional Alexis Szappanos: Wochenendkurs, 3-Tages-Intensiv oder Trainingswoche in kleiner Gruppe. Jetzt anfragen.';
+
+const faqs = [
+  {
+    question: 'Was ist ein Golf-Intensivkurs?',
+    answer:
+      'Mehrere Tage Training am Stück statt einzelner Stunden über Wochen verteilt. Du arbeitest konzentriert an deinem Spiel und siehst schneller Fortschritte.',
+  },
+  {
+    question: 'Welche Formate gibt es?',
+    answer: 'Wochenendkurs, 3-Tages-Intensiv oder Trainingswoche. Welches Format passt, besprechen wir bei deiner Anfrage.',
+  },
+  {
+    question: 'Was kostet ein Intensivkurs?',
+    answer: 'Preise und Termine gibt es auf Anfrage. Schreib kurz, welches Format dich interessiert und wie viele Personen ihr seid.',
+  },
+  {
+    question: 'Intensivkurs oder Einzelstunde – was passt zu mir?',
+    answer:
+      'Einzelstunden sind flexibel und ganz auf dich zugeschnitten. Ein Intensivkurs bündelt mehrere Tage Training in kleiner Gruppe – ideal für schnelle Fortschritte.',
+  },
+];
+
+const serviceSchema = {
+  '@type': 'Service',
+  name: 'Golf-Intensivkurs',
+  serviceType: 'Golfkurs',
+  url: new URL(path, Astro.site).href,
+  provider: { '@type': 'Person', name: site.name, jobTitle: site.jobTitle },
+  areaServed: site.areaServed.map((name) => ({ '@type': 'City', name })),
+};
+---
+
+<ServiceLayout
+  title={title}
+  description={description}
+  crumb="Intensivkurse"
+  eyebrow="Golf Intensivkurs · Golfcamp"
+  path={path}
+  intro="Wochenendkurs, 3-Tages-Intensiv oder Trainingswoche: kompakt, strukturiert und in kleiner Gruppe. Für alle, die in kurzer Zeit spürbar besser werden wollen."
+  faqs={faqs}
+  schemas={[serviceSchema]}
+>
+  <Fragment slot="heading">Mehrere Tage, <span class="text-ivory-dim italic">ein großer Schritt.</span></Fragment>
+
+  <h2>Golf-Intensivkurs statt einzelner Stunden</h2>
+  <p>
+    Wer jede Woche eine Stunde nimmt, verliert zwischen den Terminen oft wieder einen Teil des Gelernten. Im Intensivkurs trainierst du mehrere Tage am Stück. Das Gelernte setzt sich, weil du es sofort wiederholst und auf dem Platz anwendest.
+  </p>
+  <p>
+    Ob du es Golf Kompaktkurs, Golfcamp oder Trainingswoche nennst: Gemeint ist ein strukturiertes Programm über mehrere Tage, in kleiner Gruppe und mit einem klaren Ziel.
+  </p>
+
+  <h2>Formate</h2>
+  <h3>Wochenendkurs</h3>
+  <p>Zwei Tage konzentriertes Training, gut mit Beruf und Familie vereinbar.</p>
+  <h3>3-Tages-Intensiv</h3>
+  <p>Genug Zeit, um an Schwung, Kurzspiel und Spiel auf dem Platz zu arbeiten.</p>
+  <h3>Trainingswoche</h3>
+  <p>Das umfassendste Format für alle, die ihr Spiel in einer Woche ein gutes Stück voranbringen wollen.</p>
+
+  <h2>Was dich erwartet</h2>
+  <ul>
+    <li>Videoanalyse mit {site.analysisApp}, damit du siehst, was sich im Schwung verändert</li>
+    <li>Langes Spiel, Kurzspiel und Training auf dem Platz</li>
+    <li>Kleine Gruppe, damit jeder persönliche Rückmeldung bekommt</li>
+    <li>Ein Trainer mit Erfahrung aus Nationalteam und Bundesliga</li>
+  </ul>
+
+  <h2>Termine und Preise</h2>
+  <p>
+    Termine und Preise für Intensivkurse gibt es auf Anfrage. Schreib kurz, welches Format dich interessiert, wie viele Personen ihr seid und welcher Zeitraum passt. Für einzelne Termine ist der <a href={routes.einzelunterricht}>Einzelunterricht</a> oder der <a href={routes.gruppenunterricht}>Gruppenunterricht</a> die richtige Wahl.
+  </p>
+</ServiceLayout>

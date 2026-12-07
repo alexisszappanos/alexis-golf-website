@@ -1,0 +1,124 @@
+---
+// Gemeinsames Layout für alle Unterseiten (Leistungen, Preise, Über mich, Ortsseiten).
+// Aufbau: dunkler Kopf mit Brotkrumen und H1 → Inhalt → FAQ → weitere Angebote → Kontakt.
+import BaseLayout from './BaseLayout.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Cta from '../components/Cta.astro';
+import Faq from '../components/Faq.astro';
+import Header from '../components/Header.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { routes } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Kurzname für die Brotkrumen, z. B. "Einzelunterricht" */
+  crumb: string;
+  eyebrow: string;
+  /** Pfad der Seite, z. B. '/preise/' */
+  path: string;
+  intro: string;
+  faqs?: { question: string; answer: string }[];
+  /** Zusätzliche JSON-LD-Objekte (Service, Person, …) */
+  schemas?: Record<string, unknown>[];
+}
+
+const { title, description, crumb, eyebrow, path, intro, faqs = [], schemas = [] } = Astro.props;
+
+const breadcrumbSchema = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Startseite', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: crumb, item: new URL(path, Astro.site).href },
+  ],
+};
+
+const faqSchema = faqs.length
+  ? {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    }
+  : null;
+
+const related = [
+  { href: routes.einzelunterricht, label: 'Einzelunterricht' },
+  { href: routes.gruppenunterricht, label: 'Gruppenunterricht' },
+  { href: routes.indoor, label: 'Indoor-Golftraining' },
+  { href: routes.intensivkurs, label: 'Intensivkurse' },
+  { href: routes.preise, label: 'Preise' },
+  { href: routes.ueberMich, label: 'Über Alexis' },
+].filter((link) => link.href !== path);
+---
+
+<BaseLayout title={title} description={description}>
+  <Fragment slot="head">
+    <JsonLd data={breadcrumbSchema} />
+    {faqSchema && <JsonLd data={faqSchema} />}
+    {schemas.map((schema) => <JsonLd data={schema} />)}
+  </Fragment>
+
+  <div class="surface-dark bg-ink text-ivory">
+    <Header />
+    <div class="mx-auto max-w-[1360px] px-5 pt-10 pb-16 desk:px-10 desk:pt-16 desk:pb-24">
+      <nav aria-label="Brotkrumen" class="mb-8 text-sm text-muted-dark">
+        <a href="/" class="hover-fade text-ivory-dim underline hover:text-champagne">Startseite</a>
+        <span aria-hidden="true"> / </span>
+        <span aria-current="page">{crumb}</span>
+      </nav>
+      <h1 class="max-w-[1000px] font-serif text-[48px] leading-[0.98] tracking-[-1px] desk:text-[88px]">
+        <span class="eyebrow mb-6 block leading-normal text-champagne">{eyebrow}</span>{" "}
+        <slot name="heading" />
+      </h1>
+      <p class="mt-8 max-w-[640px] text-[19px] leading-[1.6] text-ivory-lead">{intro}</p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <Cta href="#kontakt">Probestunde anfragen</Cta>
+        {path !== routes.preise && <Cta href={routes.preise} variant="secondary">Preise ansehen</Cta>}
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="mx-auto max-w-[1360px] px-5 py-[72px] desk:px-10 desk:py-[120px]">
+      <div class="page-text max-w-[760px]">
+        <slot />
+      </div>
+    </div>
+
+    {
+      faqs.length > 0 && (
+        <section class="border-t border-line bg-white">
+          <div class="mx-auto flex max-w-[1360px] flex-wrap gap-16 px-5 py-[72px] desk:px-10 desk:py-[120px]">
+            <div class="flex flex-[0_1_320px] flex-col gap-4">
+              <p class="eyebrow text-brass">Häufige Fragen</p>
+              <h2 class="font-serif text-[40px] leading-none desk:text-[56px]">Kurz beantwortet.</h2>
+            </div>
+            <Faq items={faqs} />
+          </div>
+        </section>
+      )
+    }
+
+    <section class="border-t border-line bg-sand">
+      <div class="mx-auto max-w-[1360px] px-5 py-14 desk:px-10">
+        <p class="eyebrow mb-5 text-brass">Weitere Angebote</p>
+        <ul class="flex flex-wrap gap-x-8 gap-y-3">
+          {
+            related.map((link) => (
+              <li>
+                <a href={link.href} class="hover-fade text-[17px] font-semibold text-text underline hover:text-brass">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <ContactSection />
+</BaseLayout>

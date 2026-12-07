@@ -1,0 +1,38 @@
+---
+// Netlify liefert dist/404.html automatisch für unbekannte Adressen aus.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Cta from '../components/Cta.astro';
+import Header from '../components/Header.astro';
+import { routes } from '../data/site';
+
+const links = [
+  { href: routes.einzelunterricht, label: 'Einzelunterricht' },
+  { href: routes.gruppenunterricht, label: 'Gruppenunterricht' },
+  { href: routes.indoor, label: 'Indoor-Golftraining' },
+  { href: routes.intensivkurs, label: 'Intensivkurse' },
+  { href: routes.preise, label: 'Preise' },
+  { href: routes.ueberMich, label: 'Über Alexis' },
+];
+---
+
+<BaseLayout title="Seite nicht gefunden | Alexis Szappanos Golf" description="Diese Seite gibt es nicht. Hier geht es zurück zum Golfunterricht mit Alexis Szappanos." robots="noindex, follow">
+  <div class="surface-dark min-h-[70vh] bg-ink text-ivory">
+    <Header />
+    <main class="mx-auto max-w-[1360px] px-5 pt-10 pb-24 desk:px-10 desk:pt-20">
+      <p class="eyebrow mb-6 text-champagne">Fehler 404</p>
+      <h1 class="max-w-[900px] font-serif text-[48px] leading-[0.98] tracking-[-1px] desk:text-[88px]">
+        Diese Seite liegt <span class="text-ivory-dim italic">im Aus.</span>
+      </h1>
+      <p class="mt-8 max-w-[560px] text-[19px] leading-[1.6] text-ivory-lead">
+        Die Adresse gibt es nicht oder nicht mehr. Von hier aus geht es weiter:
+      </p>
+      <ul class="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+        {links.map((link) => <li><a href={link.href} class="hover-fade text-[17px] text-ivory-dim underline hover:text-champagne">{link.label}</a></li>)}
+      </ul>
+      <div class="mt-12 flex flex-wrap gap-3">
+        <Cta href="/">Zur Startseite</Cta>
+        <Cta href="/#kontakt" variant="secondary">Probestunde anfragen</Cta>
+      </div>
+    </main>
+  </div>
+</BaseLayout>

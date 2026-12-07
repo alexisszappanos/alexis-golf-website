@@ -84,6 +84,7 @@ export const routes = {
   gruppenunterricht: '/golf-gruppenunterricht-mannheim/',
   intensivkurs: '/golf-intensivkurs/',
   golfreisen: '/golfreisen-mit-golflehrer/',
+  indoor: '/indoor-golftraining-mannheim/',
   heidelberg: '/golftrainer-heidelberg/',
   preise: '/preise/',
   ueberMich: '/ueber-mich/',

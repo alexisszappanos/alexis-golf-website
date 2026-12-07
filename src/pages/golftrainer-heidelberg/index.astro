@@ -1,0 +1,62 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import { routes, site } from '../../data/site';
+
+const path = routes.heidelberg;
+const [loft, weinheim] = site.indoorLocations;
+
+// Ortsseite: nur mit echtem Mehrwert für Heidelberger (Anfahrt, nächste Anlage), keine Kopie der Startseite.
+// Entfernungen gerundet (Heidelberg Zentrum → Viernheim rund 25 km über die A5).
+const title = 'Golftrainer Heidelberg – Golfunterricht | Alexis Szappanos';
+const description = `Golftrainer für Heidelberg: Golfunterricht mit PGA Professional Alexis Szappanos, rund 25 Minuten entfernt in Viernheim. Einzelstunde ${site.prices.einzelstunde} €.`;
+
+const faqs = [
+  {
+    question: 'Wie weit ist es von Heidelberg zum Unterricht?',
+    answer: `Der ${site.location.name} liegt in ${site.location.locality}, rund 25 km von Heidelberg entfernt. Über die A5 bist du je nach Verkehr in etwa 25 Minuten dort.`,
+  },
+  {
+    question: 'Gibt es Golfunterricht für Heidelberger auch im Winter?',
+    answer: `Ja. Indoor trainierst du bei ${weinheim.name} – Weinheim liegt von Heidelberg aus über die Bergstraße nah – oder im ${loft.name}.`,
+  },
+  {
+    question: 'Was kostet eine Golfstunde?',
+    answer: `Eine Einzelstunde (${site.prices.einzelstundeDauer} Minuten) kostet ${site.prices.einzelstunde} €, eine Gruppenstunde (${site.prices.gruppeDauer} Minuten) ${site.prices.gruppe} € für die ganze Gruppe. Alle Preise inkl. MwSt.`,
+  },
+];
+---
+
+<ServiceLayout
+  title={title}
+  description={description}
+  crumb="Golftrainer Heidelberg"
+  eyebrow="Golftrainer Heidelberg"
+  path={path}
+  intro={`Du wohnst in Heidelberg und suchst einen Golftrainer? Alexis Szappanos unterrichtet im ${site.location.shortName}, rund 25 Minuten von Heidelberg entfernt – und im Winter indoor in Weinheim und Bensheim.`}
+  faqs={faqs}
+>
+  <Fragment slot="heading">Golfunterricht <span class="text-ivory-dim italic">für Heidelberg.</span></Fragment>
+
+  <h2>Golftrainer für Heidelberg und die Bergstraße</h2>
+  <p>
+    Viele Golfer aus Heidelberg trainieren nicht direkt in der Stadt, sondern fahren für guten Unterricht ein paar Minuten. Der {site.location.name} liegt nördlich von Mannheim in {site.location.locality} und ist von Heidelberg aus schnell über die A5 erreichbar.
+  </p>
+  <p>
+    Dort unterrichtet Alexis Szappanos, PGA Golf Professional, ehemaliger Nationalspieler und Bundesliga-Trainer, in der Einzelstunde und in Kleingruppen.
+  </p>
+
+  <h2>Anfahrt aus Heidelberg</h2>
+  <ul>
+    <li><strong>Draußen:</strong> {site.location.name}, {site.location.street}, {site.location.city}, rund 25 km, über die A5 etwa 25 Minuten</li>
+    <li><strong>Indoor:</strong> {weinheim.name} in {weinheim.city}, über die Bergstraße gut erreichbar</li>
+    <li><strong>Indoor:</strong> {loft.name} in {loft.city}, weiter nördlich an der Bergstraße</li>
+  </ul>
+
+  <h2>Angebote</h2>
+  <p>
+    Im <a href={routes.einzelunterricht}>Einzelunterricht</a> arbeitet Alexis {site.prices.einzelstundeDauer} Minuten nur an deinem Schwung, für {site.prices.einzelstunde} €. Im <a href={routes.gruppenunterricht}>Gruppenunterricht</a> trainierst du mit Freunden, Partner oder Kollegen, {site.prices.gruppeDauer} Minuten für {site.prices.gruppe} € für die ganze Gruppe. Dazu kommen <a href={routes.intensivkurs}>Intensivkurse</a> über mehrere Tage und im Winter das <a href={routes.indoor}>Indoor-Training</a>.
+  </p>
+  <p>
+    Wer schon in Heidelberg Mitglied in einem Club ist und zusätzlich mit einem eigenen Trainer arbeiten möchte, ist ebenfalls willkommen. Schreib einfach, was du dir vorstellst.
+  </p>
+</ServiceLayout>

@@ -1,0 +1,76 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import { routes, site } from '../../data/site';
+
+const path = routes.indoor;
+const [loft, weinheim] = site.indoorLocations;
+
+// TODO: Preis fürs Indoor-Training mit Alexis klären (gleich wie draußen oder mit Hallengebühr?)
+const title = 'Indoor Golftraining Mannheim & Region | Alexis Szappanos';
+const description = `Indoor-Golftraining im Winter und bei Regen: mit PGA Professional Alexis Szappanos im ${loft.name} und bei ${weinheim.name}. Termin anfragen.`;
+
+const faqs = [
+  {
+    question: 'Wo findet das Indoor-Training statt?',
+    answer: `Im ${loft.name} und bei ${weinheim.name}. Beide Anlagen sind von Mannheim aus gut erreichbar.`,
+  },
+  {
+    question: 'Lohnt sich Golftraining im Winter?',
+    answer:
+      'Ja. Im Winter hast du Zeit, in Ruhe an deinem Schwung zu arbeiten, ohne an die nächste Runde denken zu müssen. Wer im Frühjahr mit einem verbesserten Schwung startet, hat einen Vorsprung in die Saison.',
+  },
+  {
+    question: 'Was kostet das Indoor-Training?',
+    answer: 'Preis und freie Termine bekommst du auf Anfrage. Schreib kurz, an welcher Anlage du trainieren möchtest.',
+  },
+  {
+    question: 'Gibt es auch Indoor-Gruppentraining?',
+    answer: 'Frag gern an. Ob und in welcher Größe eine Gruppe indoor trainieren kann, hängt von der Anlage ab.',
+  },
+];
+
+const serviceSchema = {
+  '@type': 'Service',
+  name: 'Indoor-Golftraining',
+  serviceType: 'Golfunterricht',
+  url: new URL(path, Astro.site).href,
+  provider: { '@type': 'Person', name: site.name, jobTitle: site.jobTitle },
+  areaServed: site.areaServed.map((name) => ({ '@type': 'City', name })),
+};
+---
+
+<ServiceLayout
+  title={title}
+  description={description}
+  crumb="Indoor-Golftraining"
+  eyebrow="Indoor Golftraining · Wintertraining"
+  path={path}
+  intro={`Kein Wetter, keine Pause: Golftraining im ${loft.name} und bei ${weinheim.name}. So trainierst du das ganze Jahr – auch wenn draußen Regen fällt oder Frost liegt.`}
+  faqs={faqs}
+  schemas={[serviceSchema]}
+>
+  <Fragment slot="heading">Golf trainieren, <span class="text-ivory-dim italic">bei jedem Wetter.</span></Fragment>
+
+  <h2>Indoor-Golftraining in der Region</h2>
+  <p>
+    Von Herbst bis Frühjahr ist das Training draußen oft schwierig: früh dunkel, nasser Boden, kalte Hände. Indoor geht es trotzdem weiter. Ich unterrichte an zwei Anlagen in der Region:
+  </p>
+  <ul>
+    <li><strong>{loft.name}</strong> in {loft.city}</li>
+    <li><strong>{weinheim.name}</strong> in {weinheim.city}</li>
+  </ul>
+  <p>Von Mannheim, Viernheim und Heidelberg aus sind beide gut zu erreichen.</p>
+
+  <h2>Warum sich der Winter lohnt</h2>
+  <p>
+    Während der Saison bleibt wenig Zeit für größere Umstellungen am Schwung, weil die nächste Runde schon ansteht. Im Winter ist das anders: Du kannst in Ruhe an einer Baustelle arbeiten und startest mit einem besseren Schwung ins Frühjahr.
+  </p>
+  <p>
+    Auch indoor gehört die Videoanalyse mit {site.analysisApp} dazu. Du siehst, was sich verändert, und kannst die Videos zu Hause noch einmal ansehen.
+  </p>
+
+  <h2>Termine und Preis</h2>
+  <p>
+    Für das Indoor-Training gibt es Preis und freie Termine auf Anfrage. Sag kurz, an welcher Anlage du trainieren möchtest. Ab dem Frühjahr geht es draußen im {site.location.name} weiter, im <a href={routes.einzelunterricht}>Einzelunterricht</a> oder im <a href={routes.gruppenunterricht}>Gruppenunterricht</a>.
+  </p>
+</ServiceLayout>

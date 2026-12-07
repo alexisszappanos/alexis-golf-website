@@ -1,0 +1,106 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import { routes, site } from '../../data/site';
+
+const path = routes.gruppenunterricht;
+const preis = Number(site.prices.gruppe);
+const dauer = `${site.prices.gruppeDauer} Minuten`;
+const max = Number(site.maxGroupRatio);
+const euro = (value: number) => value.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+// Rechenbeispiele: Gesamtpreis geteilt durch die Zahl der Teilnehmer
+const beispiele = [2, 3, 4, max].map((personen) => ({ personen, proKopf: euro(preis / personen) }));
+
+const title = 'Golf Gruppenunterricht Mannheim | Alexis Szappanos';
+const description = `Golf-Gruppenunterricht in Mannheim: ${dauer} für ${preis} € pro Gruppe, ab 2 bis ${max} Personen. Mit PGA Professional Alexis Szappanos. Jetzt anfragen.`;
+
+const faqs = [
+  {
+    question: 'Was kostet der Gruppenunterricht?',
+    answer: `Eine Gruppenstunde dauert ${dauer} und kostet ${preis} € inkl. MwSt. für die ganze Gruppe. Zu zweit sind das ${beispiele[0].proKopf} pro Person, zu viert ${beispiele[2].proKopf}.`,
+  },
+  {
+    question: 'Wie groß ist eine Gruppe?',
+    answer: `Ab 2 Personen, höchstens ${max} Teilnehmer pro Stunde. So bleibt genug Zeit für jeden Einzelnen.`,
+  },
+  {
+    question: 'Können wir als Freunde, Paar oder Kollegen zusammen buchen?',
+    answer:
+      'Ja, genau dafür ist der Gruppenunterricht gedacht. Ihr bringt eure Gruppe mit und sucht euch gemeinsam einen Termin aus, zum Beispiel als After-Work-Training.',
+  },
+  {
+    question: 'Müssen alle in der Gruppe gleich gut spielen?',
+    answer:
+      'Nein. Ähnliches Niveau macht es einfacher, ist aber keine Voraussetzung. Alexis stellt die Übungen so zusammen, dass Einsteiger und Fortgeschrittene beide etwas mitnehmen.',
+  },
+  {
+    question: 'Wo findet der Gruppenunterricht statt?',
+    answer: `Im ${site.location.name}, ${site.location.street}, ${site.location.city}.`,
+  },
+];
+
+const serviceSchema = {
+  '@type': 'Service',
+  name: 'Golf-Gruppenunterricht',
+  serviceType: 'Golfunterricht',
+  url: new URL(path, Astro.site).href,
+  provider: { '@type': 'Person', name: site.name, jobTitle: site.jobTitle },
+  areaServed: site.areaServed.map((name) => ({ '@type': 'City', name })),
+  offers: {
+    '@type': 'Offer',
+    name: `Gruppenstunde (${dauer}, ab 2 Personen, Preis für die ganze Gruppe)`,
+    price: site.prices.gruppe,
+    priceCurrency: 'EUR',
+  },
+};
+---
+
+<ServiceLayout
+  title={title}
+  description={description}
+  crumb="Gruppenunterricht"
+  eyebrow="Golf Gruppenunterricht Mannheim"
+  path={path}
+  intro={`Golf trainieren mit Freunden, Partner oder Kollegen: ${dauer} in der Kleingruppe für ${preis} € – der Preis gilt für die ganze Gruppe, ab 2 bis ${max} Personen.`}
+  faqs={faqs}
+  schemas={[serviceSchema]}
+>
+  <Fragment slot="heading">Gemeinsam besser <span class="text-ivory-dim italic">golfen.</span></Fragment>
+
+  <h2>Golftraining in der Kleingruppe</h2>
+  <p>
+    Gruppenunterricht ist die günstigste Art, mit einem PGA Professional zu trainieren, und macht zusammen einfach mehr Spaß. Ihr lernt voneinander, motiviert euch gegenseitig und teilt euch den Preis der Stunde.
+  </p>
+  <p>
+    Die Gruppen sind bewusst klein: ab 2 Personen, höchstens {max} Teilnehmer pro Stunde. So bekommt jeder Rückmeldung zu seinem eigenen Schwung und nicht nur allgemeine Tipps.
+  </p>
+
+  <h2>Formate</h2>
+  <h3>Training mit Freunden, Partner oder Familie</h3>
+  <p>
+    Ihr bringt eure eigene Gruppe mit und bucht gemeinsam einen Termin. Ideal für Paare, Freundeskreise oder Familien, die zusammen mit dem Golfen anfangen oder besser werden wollen.
+  </p>
+  <h3>After-Work-Training mit Kollegen</h3>
+  <p>
+    Eine Stunde auf der Range nach Feierabend, als Ausgleich zum Büro oder als kleines Teamerlebnis.
+  </p>
+  <h3>Clinics zu einem Thema</h3>
+  <p>
+    Eine Stunde mit festem Schwerpunkt, zum Beispiel Kurzspiel oder Driver. Gut geeignet, um gezielt an einer Baustelle zu arbeiten.
+  </p>
+
+  <h2>Was eine Gruppenstunde kostet</h2>
+  <p>
+    Eine Gruppenstunde dauert <strong>{dauer}</strong> und kostet <strong>{preis} €</strong> inkl. MwSt. Der Preis gilt für die ganze Gruppe, ihr teilt ihn untereinander auf:
+  </p>
+  <ul>
+    {beispiele.map((b) => <li>{b.personen} Personen: {b.proKopf} pro Person</li>)}
+  </ul>
+  <p>
+    Wer lieber ganz gezielt allein an seinem Schwung arbeitet, ist im <a href={routes.einzelunterricht}>Einzelunterricht</a> richtig. Alle Preise im Überblick stehen auf der <a href={routes.preise}>Preisseite</a>.
+  </p>
+
+  <h2>Ort</h2>
+  <p>
+    Der Gruppenunterricht findet im {site.location.name} statt ({site.location.street}, {site.location.city}), gut erreichbar aus Mannheim, Heidelberg, Ludwigshafen und Weinheim.
+  </p>
+</ServiceLayout>

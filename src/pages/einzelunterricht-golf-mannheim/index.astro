@@ -1,0 +1,111 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import { routes, site } from '../../data/site';
+
+const path = routes.einzelunterricht;
+const preis = `${site.prices.einzelstunde} €`;
+const dauer = `${site.prices.einzelstundeDauer} Minuten`;
+
+const title = 'Golf Einzelunterricht Mannheim | Alexis Szappanos';
+const description = `Golf-Einzelunterricht in Mannheim mit PGA Professional Alexis Szappanos: ${dauer} für ${preis}, mit Videoanalyse. Für Einsteiger und Fortgeschrittene.`;
+
+const faqs = [
+  {
+    question: 'Was kostet eine Golfstunde im Einzelunterricht?',
+    answer: `Eine Einzelstunde dauert ${dauer} und kostet ${preis} inkl. MwSt.`,
+  },
+  {
+    question: 'Für wen ist Einzelunterricht geeignet?',
+    answer:
+      'Für alle, die gezielt an ihrem eigenen Spiel arbeiten wollen: Einsteiger, Wiedereinsteiger, Spieler mit Handicap-Ziel und Turnierspieler. In der Einzelstunde geht es nur um dich und deinen Schwung.',
+  },
+  {
+    question: 'Wo findet der Einzelunterricht statt?',
+    answer: `Draußen im ${site.location.name}, ${site.location.street}, ${site.location.city}. Im Winter oder bei schlechtem Wetter trainierst du indoor im ${site.indoorLocations[0].name} oder bei ${site.indoorLocations[1].name}.`,
+  },
+  {
+    question: 'Brauche ich eigene Schläger?',
+    answer:
+      'Ja, zum Unterricht bringst du eigene Schläger mit. Wenn du noch keine hast, berät dich Alexis gern, welche Schläger zu deinem Spiel und Budget passen.',
+  },
+  {
+    question: 'Bekomme ich die Videos aus der Stunde?',
+    answer: `Ja. Die Videoanalyse läuft über die App ${site.analysisApp}. Deine Videos mit allen Markierungen siehst du dir danach privat zu Hause noch einmal an.`,
+  },
+];
+
+const serviceSchema = {
+  '@type': 'Service',
+  name: 'Golf-Einzelunterricht',
+  serviceType: 'Golfunterricht',
+  url: new URL(path, Astro.site).href,
+  provider: { '@type': 'Person', name: site.name, jobTitle: site.jobTitle },
+  areaServed: site.areaServed.map((name) => ({ '@type': 'City', name })),
+  offers: {
+    '@type': 'Offer',
+    name: `Einzelstunde (${dauer})`,
+    price: site.prices.einzelstunde,
+    priceCurrency: 'EUR',
+  },
+};
+---
+
+<ServiceLayout
+  title={title}
+  description={description}
+  crumb="Einzelunterricht"
+  eyebrow="Golf Einzelunterricht Mannheim"
+  path={path}
+  intro={`${dauer} nur für dich und deinen Schwung – mit PGA Golf Professional Alexis Szappanos. ${preis} pro Einzelstunde, inkl. MwSt.`}
+  faqs={faqs}
+  schemas={[serviceSchema]}
+>
+  <Fragment slot="heading">Eine Stunde, <span class="text-ivory-dim italic">ein klarer Plan.</span></Fragment>
+
+  <h2>Golf-Einzelunterricht in Mannheim: worum es geht</h2>
+  <p>
+    Im Einzelunterricht arbeite ich ausschließlich an deinem Spiel. Kein Gruppenprogramm, keine Standardübungen für alle, sondern genau das, was dich gerade die meisten Schläge kostet. Das kann der Treffmoment mit dem Eisen sein, der Slice mit dem Driver oder das Kurzspiel rund ums Grün.
+  </p>
+  <p>
+    Jede Stunde beginnt mit einer kurzen Bestandsaufnahme: Was hat sich seit dem letzten Mal getan, wo hakt es auf der Runde? Daraus legen wir ein Ziel für die Stunde fest und arbeiten gezielt darauf hin.
+  </p>
+
+  <h2>Was in der Stunde passiert</h2>
+  <h3>Videoanalyse mit {site.analysisApp}</h3>
+  <p>
+    Ich filme deinen Schwung aus mehreren Perspektiven und zeige dir mit Hilfslinien, was im Schwung passiert. So siehst du schwarz auf weiß, woran wir arbeiten und wie sich dein Spiel über die Wochen verändert. Die Videos mit allen Markierungen bekommst du in die App und kannst sie zu Hause in Ruhe ansehen.
+  </p>
+  <h3>Langes Spiel</h3>
+  <p>
+    Ein wiederholbarer Schwung statt einzelner Tipps von der Range: Treffmoment, Richtung und Länge, Schritt für Schritt aufgebaut.
+  </p>
+  <h3>Kurzspiel</h3>
+  <p>
+    Pitchen, Chippen, Bunker und Putten. Hier liegen für die meisten Spieler die schnellsten Schläge, die sich sparen lassen.
+  </p>
+  <h3>Auf dem Platz</h3>
+  <p>
+    Strategie, Routine und Entscheidungen unter Druck, damit das Training auch auf der Runde ankommt. Gerade vor Turnieren lohnt sich der Blick auf das Spiel als Ganzes.
+  </p>
+
+  <h2>Für wen der Einzelunterricht passt</h2>
+  <ul>
+    <li><strong>Einsteiger</strong>, die von Anfang an mit sauberem Griff, Stand und Schwung starten wollen.</li>
+    <li><strong>Wiedereinsteiger</strong>, die nach einer Pause wieder Freude am Spiel finden möchten.</li>
+    <li><strong>Spieler mit Handicap-Ziel</strong>, die gezielt an ihren Schwächen arbeiten wollen.</li>
+    <li><strong>Turnierspieler</strong>, die ihr Spiel für die Saison vorbereiten.</li>
+  </ul>
+
+  <h2>Preis und Ort</h2>
+  <p>
+    Eine Einzelstunde dauert <strong>{dauer}</strong> und kostet <strong>{preis}</strong> inkl. MwSt. Lieber zu zweit oder mit Freunden? Dann ist der <a href={routes.gruppenunterricht}>Gruppenunterricht</a> eine gute Alternative. Alle Preise findest du auf der <a href={routes.preise}>Preisseite</a>.
+  </p>
+  <p>
+    Der Unterricht findet im {site.location.name} statt ({site.location.street}, {site.location.city}), gut erreichbar aus Mannheim, Heidelberg, Ludwigshafen und Weinheim. Im Winter geht es <a href={routes.indoor}>indoor</a> weiter, im {site.indoorLocations[0].name} oder bei {site.indoorLocations[1].name}.
+  </p>
+
+  <h2>Dein Trainer</h2>
+  <p>
+    Alexis Szappanos ist Golf Professional der PGA of Germany, {site.licenses.join(' und ')}. Er hat für Deutschland gespielt und als Trainer in der Bundesliga gearbeitet. Mehr dazu auf der Seite <a href={routes.ueberMich}>Über Alexis</a>.
+  </p>
+</ServiceLayout>
