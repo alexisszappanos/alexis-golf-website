@@ -58,12 +58,18 @@
     line-height: normal;
   }
 
+  :root {
+    /* Freier Streifen unter der Handy-Leiste für das Abzeichen „Powered by Netlify“ (64 px hoch, unten rechts).
+       Netlify blendet es im kostenlosen Tarif ein. Ist es abgeschaltet (Tarif Personal oder höher), hier 0px setzen. */
+    --badge-space: 64px;
+  }
+
   body {
     background: var(--color-ivory);
     color: var(--color-text);
     font-family: var(--font-sans);
-    /* Platz für die mobile Sticky-CTA-Leiste */
-    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    /* Platz für die mobile Sticky-CTA-Leiste und den Streifen fürs Netlify-Abzeichen */
+    padding-bottom: calc(64px + var(--badge-space) + env(safe-area-inset-bottom));
   }
 
   @media (width >= 56.3125rem) {

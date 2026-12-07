@@ -4,7 +4,7 @@ import { telHref, whatsappHref } from '../data/site';
 
 <nav
   aria-label="Schnellkontakt"
-  class="surface-dark fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 border-t border-line-dark bg-ink pb-[env(safe-area-inset-bottom)] text-sm font-semibold desk:hidden"
+  class="surface-dark fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 border-t border-line-dark bg-ink pb-[calc(var(--badge-space)+env(safe-area-inset-bottom))] text-sm font-semibold desk:hidden"
 >
   <a href={telHref} class="hover-fade press flex h-16 items-center justify-center border-r border-line-dark text-ivory no-underline">Anrufen</a>
   <a href={whatsappHref} class="hover-fade press flex h-16 items-center justify-center border-r border-line-dark text-ivory no-underline">WhatsApp</a>
