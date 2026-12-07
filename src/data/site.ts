@@ -44,7 +44,7 @@ export const site = {
   // Indoor-Training laut Marvin (06.12.2026)
   // Adressen der Indoor-Anlagen sollen nicht auf die Seite (laut Marvin, 07.12.2026)
   indoorLocations: [
-    { name: 'The Golfloft Bensheim', city: 'Bensheim' },
+    { name: 'The Golf Loft Bensheim', city: 'Bensheim' },
     { name: 'Indoor Golf Weinheim', city: 'Weinheim' },
   ],
   areaServed: ['Mannheim', 'Heidelberg', 'Ludwigshafen', 'Viernheim', 'Weinheim', 'Bensheim'],
@@ -64,7 +64,7 @@ export const site = {
   /** Max. Schüler pro Trainer in Gruppen (laut Marvin, 06.12.2026: maximal 8 pro Stunde) */
   maxGroupRatio: '8',
   // Lizenzen laut Marvin (06.12.2026)
-  licenses: ['DOSB B-Trainer', 'Stack and Tilt Network Instructor'],
+  licenses: ['DOSB B-Trainer', 'SAM PuttLab zertifiziert', 'Stack & Tilt Network Instructor'],
   /** App für die Videoanalyse; Schüler sehen ihre Videos privat zu Hause */
   analysisApp: 'OnForm',
   // Golfreisen gibt es noch nicht, alles auf Anfrage. Sobald es Reisen gibt:

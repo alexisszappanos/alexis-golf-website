@@ -17,7 +17,7 @@ const faqs = [
   {
     question: 'Für wen ist Einzelunterricht geeignet?',
     answer:
-      'Für alle, die gezielt an ihrem eigenen Spiel arbeiten wollen: Einsteiger, Wiedereinsteiger, Spieler mit Handicap-Ziel und Turnierspieler. In der Einzelstunde geht es nur um dich und deinen Schwung.',
+      'Für alle, die gezielt an ihrem eigenen Spiel arbeiten wollen: Einsteiger, Wiedereinsteiger, Spieler mit Handicap-Ziel und Leistungsspieler. In der Einzelstunde geht es nur um dich und deinen Schwung.',
   },
   {
     question: 'Wo findet der Einzelunterricht statt?',
@@ -77,7 +77,7 @@ const serviceSchema = {
   </p>
   <h3>Langes Spiel</h3>
   <p>
-    Ein wiederholbarer Schwung statt einzelner Tipps von der Range: Treffmoment, Richtung und Länge, Schritt für Schritt aufgebaut.
+    Ein wiederholbarer Schwung statt einzelner Tipps von der Range: Treffmoment, Länge und Richtung – in dieser Reihenfolge, Schritt für Schritt aufgebaut.
   </p>
   <h3>Kurzspiel</h3>
   <p>
@@ -93,7 +93,7 @@ const serviceSchema = {
     <li><strong>Einsteiger</strong>, die von Anfang an mit sauberem Griff, Stand und Schwung starten wollen.</li>
     <li><strong>Wiedereinsteiger</strong>, die nach einer Pause wieder Freude am Spiel finden möchten.</li>
     <li><strong>Spieler mit Handicap-Ziel</strong>, die gezielt an ihren Schwächen arbeiten wollen.</li>
-    <li><strong>Turnierspieler</strong>, die ihr Spiel für die Saison vorbereiten.</li>
+    <li><strong>Leistungsspieler</strong>, die ihr Spiel für die Saison vorbereiten.</li>
   </ul>
 
   <h2>Preis und Ort</h2>
@@ -106,6 +106,6 @@ const serviceSchema = {
 
   <h2>Dein Trainer</h2>
   <p>
-    Alexis Szappanos ist Golf Professional der PGA of Germany, {site.licenses.join(' und ')}. Er hat für Deutschland gespielt und als Trainer in der Bundesliga gearbeitet. Mehr dazu auf der Seite <a href={routes.ueberMich}>Über Alexis</a>.
+    Alexis Szappanos ist Golf Professional der PGA of Germany, {site.licenses.slice(0, -1).join(', ')} und {site.licenses.at(-1)}. Er hat für Deutschland gespielt und als Trainer in der Bundesliga gearbeitet. Mehr dazu auf der Seite <a href={routes.ueberMich}>Über Alexis</a>.
   </p>
 </ServiceLayout>

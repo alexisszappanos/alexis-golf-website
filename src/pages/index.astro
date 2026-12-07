@@ -17,11 +17,11 @@ const title = 'Golftrainer Mannheim – Golfunterricht | Alexis Szappanos';
 const description =
   `Golfunterricht in Mannheim mit PGA Professional Alexis Szappanos: Einzelstunde ${site.prices.einzelstunde} €, Kleingruppen, Intensivkurse, Golfreisen. Probestunde anfragen.`;
 
-// TODO: Werdegang (PGA, Nationalteam, Bundesliga, Pro-Tour) von Alexis bestätigen lassen
+// Werdegang laut Alexis bestätigt (07.12.2026)
 const trust = [
-  { title: 'PGA', text: 'Golf Professional, PGA of Germany' },
-  { title: 'Nationalteam', text: 'Ehem. Golf Team Germany, Mannschafts-EM' },
-  { title: 'Bundesliga', text: 'Trainer 1. Liga Damen, 2025' },
+  { title: 'PGA', text: 'Fully qualified PGA Professional' },
+  { title: 'Nationalteam', text: 'Golf Team Germany, Weltmeisterschaften' },
+  { title: 'Bundesliga', text: 'Trainer 1. Bundesliga Damen' },
   { title: `Max. ${site.maxGroupRatio} : 1`, text: 'Schüler pro Trainer in Gruppen' },
 ];
 
@@ -60,7 +60,7 @@ const pillars = [
   },
   {
     title: 'Langes Spiel',
-    text: 'Ein wiederholbarer Schwung statt Tipps von der Range: Treffmoment, Richtung, Länge.',
+    text: 'Ein wiederholbarer Schwung statt Tipps von der Range: Treffmoment, Länge, Richtung – in dieser Reihenfolge.',
     icon: '<path d="M6 30C10 14 22 8 30 6"/><circle cx="30" cy="6" r="2.5"/>',
   },
   {
@@ -78,11 +78,11 @@ const pillars = [
 const facts = [
   { label: 'Verband', value: 'PGA of Germany' },
   { label: 'Lizenzen', value: site.licenses.join(', ') },
-  { label: 'Spielerkarriere', value: 'Golf Team Germany' },
-  { label: 'Trainer', value: 'Bundesliga, 1. Liga' },
+  { label: 'Spielerkarriere', value: 'Nationalspieler, mehrfacher Deutscher Meister' },
+  { label: 'Trainer', value: 'Co-Trainer Deutscher Meister Herren 2018, Trainer 1. Bundesliga Damen' },
 ];
 
-// "im The Golfloft Bensheim und bei Indoor Golf Weinheim"
+// "im The Golf Loft Bensheim und bei Indoor Golf Weinheim"
 const indoorText = `im ${site.indoorLocations[0].name} und bei ${site.indoorLocations[1].name}`;
 
 const faqs = [
@@ -304,7 +304,7 @@ const faqSchema = {
       <p class="eyebrow text-brass">N° 04 — Über Alexis</p>
       <h2 class="font-serif text-[42px] leading-[1.02] desk:text-[64px]">Vom Nationalteam auf deine Driving Range.</h2>
       <p class="text-[17px] leading-[1.75] text-text-soft">
-        Alexis hat für Deutschland bei der Mannschafts-EM gespielt, auf der Pro-Tour aufgeteet und zuletzt die Erstliga-Damen des Frankfurter GC trainiert. Heute bringt er diese Erfahrung in die Region zurück, in der seine Golfkarriere begann.
+        Alexis hat für Deutschland bei der Weltmeisterschaft gespielt, ist 7-facher Deutscher Mannschaftsmeister, auf der EPD Tour aufgeteet und zuletzt die 1. Bundesliga Damen des Frankfurter GC trainiert. Heute bringt er diese Erfahrung in die Region zurück, in der seine Golfkarriere begann.
       </p>
       <div class="grid grid-cols-2 border-t border-line-warm">
         {
