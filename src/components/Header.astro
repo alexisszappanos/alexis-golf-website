@@ -23,8 +23,13 @@ const mobileLinks = [
 ];
 ---
 
-<header class="relative z-10" data-site-header>
-  <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-5 py-7 desk:flex-wrap desk:gap-6 desk:px-10">
+<!-- Die Leiste ist oben fixiert. Der äußere Rahmen hält ihren Platz im Seitenfluss frei, damit beim Verkleinern nichts springt. -->
+<header class="relative z-50 h-[114px] desk:h-[130px]" data-site-header>
+  <div
+    class="group/leiste surface-dark fixed inset-x-0 top-0 z-50 border-b border-transparent text-ivory transition-[background-color,border-color,box-shadow] duration-300 data-scrolled:border-line-dark data-scrolled:bg-ink/97 data-scrolled:shadow-[0_8px_30px_rgba(0,0,0,0.35)] data-scrolled:backdrop-blur-lg"
+    data-leiste
+  >
+  <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-5 py-7 transition-[padding] duration-300 group-data-scrolled/leiste:py-3 desk:gap-6 desk:px-10">
     <Logo />
     <nav aria-label="Hauptnavigation" class="hidden gap-5 text-sm font-medium desk:flex min-[1100px]:gap-8">
       {links.map((link) => <a href={link.href} class="hover-fade text-ivory-nav no-underline hover:text-champagne">{link.label}</a>)}
@@ -55,7 +60,7 @@ const mobileLinks = [
   <nav
     id="handy-menue"
     aria-label="Menü"
-    class="surface-dark absolute inset-x-0 top-full hidden border-y border-line-dark bg-ink shadow-[0_24px_40px_rgba(0,0,0,0.45)] desk:hidden"
+    class="surface-dark absolute inset-x-0 top-full hidden max-h-[calc(100dvh-114px-64px-var(--badge-space))] group-data-scrolled/leiste:max-h-[calc(100dvh-77px-64px-var(--badge-space))] overflow-y-auto overscroll-contain border-y border-line-dark bg-ink shadow-[0_24px_40px_rgba(0,0,0,0.45)] desk:hidden"
     data-menu
   >
     <ul class="mx-auto flex max-w-[1440px] flex-col px-5 py-3">
@@ -70,6 +75,7 @@ const mobileLinks = [
       }
     </ul>
   </nav>
+  </div>
 </header>
 
 <script>
@@ -77,6 +83,13 @@ const mobileLinks = [
   for (const header of document.querySelectorAll<HTMLElement>('[data-site-header]')) {
     const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]');
     const menu = header.querySelector<HTMLElement>('[data-menu]');
+    const leiste = header.querySelector<HTMLElement>('[data-leiste]');
+
+    // Ganz oben liegt die Leiste durchsichtig über dem Foto, beim Scrollen wird sie dunkel und schmaler.
+    const onScroll = () => leiste?.toggleAttribute('data-scrolled', window.scrollY > 20);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
     if (!toggle || !menu) continue;
 
     const setOpen = (open: boolean) => {

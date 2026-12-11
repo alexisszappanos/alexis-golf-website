@@ -54,6 +54,8 @@
 
   html {
     scroll-behavior: smooth;
+    /* Sprungziele nicht unter der fixierten Kopfleiste verstecken */
+    scroll-padding-top: 92px;
     /* Die Vorlage nutzt die Browser-Zeilenhöhe, wo keine gesetzt ist */
     line-height: normal;
   }
