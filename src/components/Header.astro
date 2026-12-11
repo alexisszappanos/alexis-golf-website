@@ -26,12 +26,12 @@ const mobileLinks = [
 <header class="relative z-10" data-site-header>
   <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-5 py-7 desk:flex-wrap desk:gap-6 desk:px-10">
     <Logo />
-    <nav aria-label="Hauptnavigation" class="hidden gap-8 text-sm font-medium desk:flex">
+    <nav aria-label="Hauptnavigation" class="hidden gap-5 text-sm font-medium desk:flex min-[1100px]:gap-8">
       {links.map((link) => <a href={link.href} class="hover-fade text-ivory-nav no-underline hover:text-champagne">{link.label}</a>)}
     </nav>
     <a
       href="/#kontakt"
-      class="hover-fade press hidden min-h-11 items-center rounded-full border border-champagne bg-ink/70 px-[22px] py-3 text-sm font-semibold text-champagne no-underline hover:bg-champagne hover:text-ink desk:inline-flex"
+      class="hover-fade press hidden min-h-11 items-center rounded-full border border-champagne bg-ink/70 px-[22px] py-3 text-sm font-semibold text-champagne no-underline hover:bg-champagne hover:text-ink min-[1000px]:inline-flex"
     >
       Termin buchen
     </a>
