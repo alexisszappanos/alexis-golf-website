@@ -20,7 +20,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <meta name="description" content={description} />
 {robots && <meta name="robots" content={robots} />}
 <link rel="canonical" href={canonical} />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="theme-color" content="#121211" />
 
 <!-- Hero-Schrift vorladen, damit die H1 als LCP schnell steht -->
